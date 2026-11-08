@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dartosh458ddr"]
+
+[sub_resource type="Environment" id="Environment_vlajt"]
+
+[node name="BaseSkybox" type="Node" unique_id=405443275]
+
+[node name="Sunlight" type="DirectionalLight3D" parent="." unique_id=487962214]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1862204598]
+environment = SubResource("Environment_vlajt")
