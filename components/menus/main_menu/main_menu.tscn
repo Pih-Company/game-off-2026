@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://co8e18wpslkgy"]
+
+[ext_resource type="Script" uid="uid://djgqsy57q6fo6" path="res://components/menus/main_menu/main_menu.gd" id="1_yd8g5"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=627146952]
+script = ExtResource("1_yd8g5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1215458885]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = -11.5
+offset_right = 22.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=150667536]
+layout_mode = 2
+text = "hola"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1054922144]
+wait_time = 5.0
