@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bn6r7gfo5vqn8"]
+
+[ext_resource type="PackedScene" uid="uid://dartosh458ddr" path="res://common/skybox/base_skybox.tscn" id="1_hwod5"]
+
+[node name="BaseLevel" type="Node3D" unique_id=1178989027]
+
+[node name="BaseSkybox" parent="." unique_id=405443275 instance=ExtResource("1_hwod5")]
+unique_name_in_owner = true
+
+[node name="Scenery" type="Node3D" parent="." unique_id=776631500]

@@ -1,3 +1,37 @@
 [gd_scene format=3 uid="uid://bdhd6a6e2670i"]
 
-[node name="DebugLevel" type="Node3D" unique_id=1974874409]
+[ext_resource type="PackedScene" uid="uid://bn6r7gfo5vqn8" path="res://components/levels/base/base_level.tscn" id="1_ww3b0"]
+[ext_resource type="Script" uid="uid://dcbpo2i8bjf3n" path="res://components/levels/debug/debug_level.gd" id="2_gq5ul"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gq5ul"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7krry"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7krry"]
+size = Vector3(5, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i4m7s"]
+size = Vector3(5, 10, 1)
+
+[node name="DebugLevel" unique_id=1178989027 instance=ExtResource("1_ww3b0")]
+script = ExtResource("2_gq5ul")
+
+[node name="Ground" type="StaticBody3D" parent="Scenery" parent_id_path=PackedInt32Array(776631500) index="0" unique_id=1245486785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scenery/Ground" index="0" unique_id=500103808]
+mesh = SubResource("BoxMesh_gq5ul")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/Ground" index="1" unique_id=197447623]
+shape = SubResource("BoxShape3D_7krry")
+
+[node name="BaseWall" type="StaticBody3D" parent="Scenery" parent_id_path=PackedInt32Array(776631500) index="1" unique_id=1456734867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scenery/BaseWall" index="0" unique_id=1471867120]
+mesh = SubResource("BoxMesh_7krry")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scenery/BaseWall" index="1" unique_id=905845580]
+shape = SubResource("BoxShape3D_i4m7s")
