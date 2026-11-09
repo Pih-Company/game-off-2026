@@ -5,10 +5,10 @@ extends Node2D
 @export var l_foot_strength := 10.0
 @export var r_hand_strength := 10.0
 @export var r_foot_strength := 10.0
-@export var l_hand_counterstrength := 20.0
-@export var l_foot_counterstrength := 20.0
-@export var r_hand_counterstrength := 20.0
-@export var r_foot_counterstrength := 20.0
+@export var l_hand_counterstrength := 50.0
+@export var l_foot_counterstrength := 50.0
+@export var r_hand_counterstrength := 50.0
+@export var r_foot_counterstrength := 50.0
 @export var max_impulse := 2000.0
 
 # Energy
