@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cw0g8rgoo0xg2"]
 
 [ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_42y4n"]
+[ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/grabber.gd" id="2_42y4n"]
+[ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/stopper.gd" id="3_dc6tm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
 radius = 20.0
@@ -78,9 +80,11 @@ position = Vector2(-35, 29)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm" unique_id=1653104025]
 shape = SubResource("CapsuleShape2D_5jxfx")
 
-[node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=96879063]
+[node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
 unique_name_in_owner = true
 position = Vector2(-36, 59)
+script = ExtResource("2_42y4n")
+metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
 shape = SubResource("CircleShape2D_42y4n")
@@ -99,9 +103,11 @@ position = Vector2(-15, 94)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerLeg" unique_id=1803960348]
 shape = SubResource("CapsuleShape2D_hn4f5")
 
-[node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=2130266035]
+[node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=1563119346]
 unique_name_in_owner = true
 position = Vector2(-15, 124)
+script = ExtResource("3_dc6tm")
+metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
 shape = SubResource("CircleShape2D_dc6tm")
@@ -121,9 +127,11 @@ position = Vector2(35, 30)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm" unique_id=1720830120]
 shape = SubResource("CapsuleShape2D_dc6tm")
 
-[node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=68071836]
+[node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
 unique_name_in_owner = true
 position = Vector2(35, 60)
+script = ExtResource("2_42y4n")
+metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
 shape = SubResource("CircleShape2D_kkjo8")
@@ -142,9 +150,11 @@ position = Vector2(15, 94)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerLeg" unique_id=1981932822]
 shape = SubResource("CapsuleShape2D_k8mmp")
 
-[node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1698325018]
+[node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1570652740]
 unique_name_in_owner = true
 position = Vector2(15, 124)
+script = ExtResource("3_dc6tm")
+metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
 shape = SubResource("CircleShape2D_6wffr")
