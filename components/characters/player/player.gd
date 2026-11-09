@@ -1,32 +1,55 @@
 extends Node2D
 
+# Movement
 @export var l_hand_strength := 10.0
 @export var l_foot_strength := 10.0
 @export var r_hand_strength := 5.0
 @export var r_foot_strength := 5.0
 @export var max_impulse := 2000.0
 
-# @onready var head: RigidBody2D = %Head
-# @onready var torso: RigidBody2D = %Torso
-# @onready var l_upper_arm: RigidBody2D = %LUpperArm
-# @onready var l_lower_arm: RigidBody2D = %LLowerArm
+# Energy
+@export var max_energy := 1000.0
+
+# Drawing
+@export var textures: Dictionary[StringName, Texture2D] = {
+    "Head": load("uid://ubwju5utahe4"),  # Otto
+}
+@export var color := Color.BLACK
+
+@onready var limbs := $Limbs
+@onready var joints := $Joints
+
+@onready var head: RigidBody2D = %Head
+@onready var torso: RigidBody2D = %Torso
+@onready var l_upper_arm: RigidBody2D = %LUpperArm
+@onready var l_lower_arm: RigidBody2D = %LLowerArm
 @onready var l_hand: RigidBody2D = %LHand
-# @onready var l_upper_leg: RigidBody2D = %LUpperLeg
-# @onready var l_lower_leg: RigidBody2D = %LLowerLeg
+@onready var l_upper_leg: RigidBody2D = %LUpperLeg
+@onready var l_lower_leg: RigidBody2D = %LLowerLeg
 @onready var l_foot: RigidBody2D = %LFoot
-# @onready var r_upper_arm: RigidBody2D = %RUpperArm
-# @onready var r_lower_arm: RigidBody2D = %RLowerArm
+@onready var r_upper_arm: RigidBody2D = %RUpperArm
+@onready var r_lower_arm: RigidBody2D = %RLowerArm
 @onready var r_hand: RigidBody2D = %RHand
-# @onready var r_upper_leg: RigidBody2D = %RUpperLeg
-# @onready var r_lower_leg: RigidBody2D = %RLowerLeg
+@onready var r_upper_leg: RigidBody2D = %RUpperLeg
+@onready var r_lower_leg: RigidBody2D = %RLowerLeg
 @onready var r_foot: RigidBody2D = %RFoot
 
+@onready var neck: PinJoint2D = %Neck
+@onready var l_shoulder: PinJoint2D = %LShoulder
+@onready var l_elbow: PinJoint2D = %LElbow
 @onready var l_wrist: PinJoint2D = %LWrist
+@onready var l_hip: PinJoint2D = %LHip
+@onready var l_knee: PinJoint2D = %LKnee
 @onready var l_ankle: PinJoint2D = %LAnkle
+@onready var r_shoulder: PinJoint2D = %RShoulder
+@onready var r_elbow: PinJoint2D = %RElbow
 @onready var r_wrist: PinJoint2D = %RWrist
+@onready var r_hip: PinJoint2D = %RHip
+@onready var r_knee: PinJoint2D = %RKnee
 @onready var r_ankle: PinJoint2D = %RAnkle
 
 
+var energy := max_energy
 var _drag := Vector2.ZERO
 
 
@@ -35,18 +58,58 @@ func _input(event: InputEvent) -> void:
         _drag += event.relative
 
 
+func _process(_delta: float) -> void:
+    queue_redraw()
+
 
 func _physics_process(_delta: float) -> void:
     var d := _drag
     _drag = Vector2.ZERO
+    var limb: RigidBody2D = null
+    var strength: float = 0.0
     if Input.is_action_pressed("player.hand_left"):
-        l_hand.apply_central_impulse((l_hand_strength * d).limit_length(max_impulse))
+        limb = l_hand
+        strength = l_hand_strength
 
     if Input.is_action_pressed("player.hand_right"):
-        r_hand.apply_central_impulse((r_hand_strength * d).limit_length(max_impulse))
+        limb = r_hand
+        strength = r_hand_strength
 
     if Input.is_action_pressed("player.foot_left"):
-        l_foot.apply_central_impulse((l_foot_strength * d).limit_length(max_impulse))
+        limb = l_foot
+        strength = l_foot_strength
 
     if Input.is_action_pressed("player.foot_right"):
-        r_foot.apply_central_impulse((r_foot_strength * d).limit_length(max_impulse))
+        limb = r_foot
+        strength = r_foot_strength
+
+    if limb:
+        if Input.is_action_pressed("player.action"):
+            pass
+        else:
+            limb.apply_central_impulse((strength * d).limit_length(max_impulse))
+
+
+func _draw_textured_circle(r: float, tex: Texture2D, segments := 32) -> void:
+    var pts := PackedVector2Array()
+    var uvs := PackedVector2Array()
+    for i in segments:
+        var u := Vector2.from_angle(TAU * i / segments)
+        pts.append(u * r)
+        uvs.append(u * 0.5 + Vector2(0.5, 0.5))
+    draw_colored_polygon(pts, Color.WHITE, uvs, tex)
+
+
+func _draw() -> void:
+    var inv := global_transform.affine_inverse()
+    for limb in limbs.get_children():
+        var tex: Texture2D = textures.get(limb.name)
+        for child in limb.get_children():
+            if not (child is CollisionShape2D and child.shape):
+                continue
+            draw_set_transform_matrix(inv * child.global_transform)
+            if tex:
+                _draw_textured_circle(child.shape.radius, tex)
+            else:
+                child.shape.draw(get_canvas_item(), color)
+    draw_set_transform_matrix(Transform2D.IDENTITY)
