@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bn6r7gfo5vqn8" path="res://components/levels/base/base_level.tscn" id="1_ww3b0"]
 [ext_resource type="Script" uid="uid://dcbpo2i8bjf3n" path="res://components/levels/debug/debug_level.gd" id="2_gq5ul"]
 [ext_resource type="Script" uid="uid://fyd8tpafex70" path="res://common/holds/wall_area.gd" id="3_7krry"]
-[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://common/character/playable_character.tscn" id="4_i4m7s"]
+[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/player.tscn" id="4_i4m7s"]
 [ext_resource type="Texture2D" uid="uid://7k0hq47hfj1f" path="res://resources/debug/perkin.jpg" id="4_obh20"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_x0lae"]
@@ -45,5 +45,5 @@ texture = ExtResource("4_obh20")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/WallArea" index="1" unique_id=1041655296]
 shape = SubResource("RectangleShape2D_i4m7s")
 
-[node name="PlayableCharacter" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
+[node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
 position = Vector2(-9, -35)
