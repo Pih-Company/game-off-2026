@@ -46,4 +46,4 @@ texture = ExtResource("4_obh20")
 shape = SubResource("RectangleShape2D_i4m7s")
 
 [node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
-position = Vector2(-9, -35)
+position = Vector2(-3, -162)
