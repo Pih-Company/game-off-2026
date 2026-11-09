@@ -13,4 +13,4 @@ func _on_start_timer_timeout() -> void:
 
 func _ready() -> void:
     timer.timeout.connect(_on_start_timer_timeout)
-    timer.start(2)
+    timer.start(1)
