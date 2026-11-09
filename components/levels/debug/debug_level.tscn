@@ -56,5 +56,45 @@ metadata/_custom_type_script = "uid://chb3jajoiocwf"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold" index="0" unique_id=354493168]
 shape = SubResource("CircleShape2D_qcb0d")
 
+[node name="GrabbableHold2" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="3" unique_id=1507202797]
+position = Vector2(-77, -207)
+script = ExtResource("5_1131p")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold2" index="0" unique_id=1993476748]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold3" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="4" unique_id=1104129503]
+position = Vector2(-155, -257)
+script = ExtResource("5_1131p")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold3" index="0" unique_id=1429580395]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold4" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="5" unique_id=664558949]
+position = Vector2(-91, -300)
+script = ExtResource("5_1131p")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold4" index="0" unique_id=1945940654]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold5" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="6" unique_id=1611890519]
+position = Vector2(-125, -357)
+script = ExtResource("5_1131p")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold5" index="0" unique_id=1159956675]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold6" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="7" unique_id=33918717]
+position = Vector2(-45, -371)
+script = ExtResource("5_1131p")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold6" index="0" unique_id=195894609]
+shape = SubResource("CircleShape2D_qcb0d")
+
 [node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
 position = Vector2(-3, -162)
