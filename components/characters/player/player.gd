@@ -3,8 +3,12 @@ extends Node2D
 # Movement
 @export var l_hand_strength := 10.0
 @export var l_foot_strength := 10.0
-@export var r_hand_strength := 5.0
-@export var r_foot_strength := 5.0
+@export var r_hand_strength := 10.0
+@export var r_foot_strength := 10.0
+@export var l_hand_counterstrength := 20.0
+@export var l_foot_counterstrength := 20.0
+@export var r_hand_counterstrength := 20.0
+@export var r_foot_counterstrength := 20.0
 @export var max_impulse := 2000.0
 
 # Energy
@@ -67,23 +71,28 @@ func _physics_process(_delta: float) -> void:
     _drag = Vector2.ZERO
 
     var limb: RigidBody2D = null
-    var strength: float = 0.0
+    var strength: float
+    var counterstrength: float
 
     if Input.is_action_pressed("player.hand_left"):
         limb = l_hand
         strength = l_hand_strength
+        counterstrength = l_hand_counterstrength
 
     if Input.is_action_pressed("player.hand_right"):
         limb = r_hand
         strength = r_hand_strength
+        counterstrength = r_hand_counterstrength
 
     if Input.is_action_pressed("player.foot_left"):
         limb = l_foot
         strength = l_foot_strength
+        counterstrength = l_foot_counterstrength
 
     if Input.is_action_pressed("player.foot_right"):
         limb = r_foot
         strength = r_foot_strength
+        counterstrength = r_foot_counterstrength
 
     if limb:
         if Input.is_action_pressed("player.action"):
@@ -93,11 +102,32 @@ func _physics_process(_delta: float) -> void:
             elif limb is HoldStopper and limb.can_stop:
                 limb.stop()
         else:
+            # if limb.can_move:
+            #     limb.apply_central_impulse((strength * d).limit_length(max_impulse))
+            # else:
+            #     if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
+            #         limb.release()
+
+            # limb.apply_central_impulse((strength * d).limit_length(max_impulse))
+            # if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
+            #     limb.release()
+
             if limb.can_move:
                 limb.apply_central_impulse((strength * d).limit_length(max_impulse))
             else:
-                if limb.can_release():
+                if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
+                else:
+                    var counter_limb: RigidBody2D
+                    if limb.name == "LHand":
+                        counter_limb = l_lower_arm
+                    elif limb.name == "LFoot":
+                        counter_limb = l_lower_leg
+                    elif limb.name == "RHand":
+                        counter_limb = r_lower_arm
+                    elif limb.name == "RFoot":
+                        counter_limb = r_lower_leg
+                    counter_limb.apply_central_impulse((-1 * counterstrength * d).limit_length(max_impulse))
 
 
 func _draw_textured_circle(r: float, tex: Texture2D, segments := 32) -> void:
