@@ -23,8 +23,6 @@ func stop() -> void:
     if is_stopping:
         return
     print("Stopper is stopping")
-    can_move = false
-    freeze = true
     is_stopping = true
     can_move = false
     set_deferred("freeze", true)
