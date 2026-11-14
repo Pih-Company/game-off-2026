@@ -8,11 +8,15 @@ extends Area2D
 func on_body_entered(body: RigidBody2D) -> void:
     if body is HoldGrabber:
         body.can_grab = true
+    if body is HoldStopper:
+        body.can_stop = true
 
 
 func on_body_exited(body: RigidBody2D) -> void:
     if body is HoldGrabber:
         body.can_grab = false
+    if body is HoldStopper:
+        body.can_stop = false
 
 
 func _ready() -> void:
