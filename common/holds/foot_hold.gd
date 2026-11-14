@@ -12,7 +12,7 @@ func on_body_entered(body: RigidBody2D) -> void:
 
 func on_body_exited(body: RigidBody2D) -> void:
     if body is HoldStopper:
-        body.can_stop = true
+        body.can_stop = false
 
 
 func _ready() -> void:
