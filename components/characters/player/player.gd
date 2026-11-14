@@ -99,19 +99,9 @@ func _physics_process(_delta: float) -> void:
             if limb is HoldGrabber and limb.can_grab:
                 limb.grab()
 
-            elif limb is HoldStopper and limb.can_stop:
+            if limb is HoldStopper and limb.can_stop:
                 limb.stop()
         else:
-            # if limb.can_move:
-            #     limb.apply_central_impulse((strength * d).limit_length(max_impulse))
-            # else:
-            #     if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
-            #         limb.release()
-
-            # limb.apply_central_impulse((strength * d).limit_length(max_impulse))
-            # if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
-            #     limb.release()
-
             if limb.can_move:
                 limb.apply_central_impulse((strength * d).limit_length(max_impulse))
             else:
