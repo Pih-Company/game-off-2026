@@ -5,16 +5,16 @@
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/stopper.gd" id="3_dc6tm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
-radius = 20.0
+radius = 25.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jxfx"]
 size = Vector2(50, 70)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qcb0d"]
-height = 50.0
+height = 65.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jxfx"]
-height = 50.0
+height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_42y4n"]
 
@@ -25,13 +25,13 @@ height = 50.0
 height = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dc6tm"]
-radius = 5.0
+radius = 8.062258
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_42y4n"]
-height = 50.0
+height = 65.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dc6tm"]
-height = 50.0
+height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kkjo8"]
 
@@ -42,7 +42,7 @@ height = 50.0
 height = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6wffr"]
-radius = 5.0
+radius = 8.062258
 
 [node name="Player" type="Node2D" unique_id=153948976]
 script = ExtResource("1_42y4n")
@@ -51,12 +51,11 @@ script = ExtResource("1_42y4n")
 
 [node name="Head" type="RigidBody2D" parent="Limbs" unique_id=1690116943]
 unique_name_in_owner = true
-position = Vector2(0, -51)
+position = Vector2(0, -58)
 mass = 5.0
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head" unique_id=1969302791]
-position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_5jxfx")
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
@@ -71,7 +70,7 @@ shape = SubResource("RectangleShape2D_5jxfx")
 
 [node name="LUpperArm" type="RigidBody2D" parent="Limbs" unique_id=1667960088]
 unique_name_in_owner = true
-position = Vector2(-29.999996, -11.000001)
+position = Vector2(-31.999998, -2.999999)
 rotation = 0.2617994
 continuous_cd = 2
 
@@ -80,7 +79,7 @@ shape = SubResource("CapsuleShape2D_qcb0d")
 
 [node name="LLowerArm" type="RigidBody2D" parent="Limbs" unique_id=1283791978]
 unique_name_in_owner = true
-position = Vector2(-35, 29)
+position = Vector2(-39, 57)
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm" unique_id=1653104025]
@@ -88,7 +87,7 @@ shape = SubResource("CapsuleShape2D_5jxfx")
 
 [node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
 unique_name_in_owner = true
-position = Vector2(-36, 59)
+position = Vector2(-39, 95)
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
@@ -124,8 +123,8 @@ shape = SubResource("CircleShape2D_dc6tm")
 
 [node name="RUpperArm" type="RigidBody2D" parent="Limbs" unique_id=690206314]
 unique_name_in_owner = true
-position = Vector2(32.000004, -11.000001)
-rotation = -0.17453292
+position = Vector2(32, -3)
+rotation = -0.2617994
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperArm" unique_id=747317916]
@@ -133,7 +132,7 @@ shape = SubResource("CapsuleShape2D_42y4n")
 
 [node name="RLowerArm" type="RigidBody2D" parent="Limbs" unique_id=638912797]
 unique_name_in_owner = true
-position = Vector2(35, 30)
+position = Vector2(39, 57)
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm" unique_id=1720830120]
@@ -141,7 +140,7 @@ shape = SubResource("CapsuleShape2D_dc6tm")
 
 [node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
 unique_name_in_owner = true
-position = Vector2(35, 60)
+position = Vector2(39, 95)
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
@@ -194,14 +193,14 @@ softness = 0.01
 
 [node name="LElbow" type="PinJoint2D" parent="Joints" unique_id=133854069]
 unique_name_in_owner = true
-position = Vector2(-35, 8)
+position = Vector2(-38, 27)
 node_a = NodePath("../../Limbs/LUpperArm")
 node_b = NodePath("../../Limbs/LLowerArm")
 softness = 0.01
 
 [node name="LWrist" type="PinJoint2D" parent="Joints" unique_id=1229356571]
 unique_name_in_owner = true
-position = Vector2(-36, 54)
+position = Vector2(-39, 87)
 node_a = NodePath("../../Limbs/LLowerArm")
 node_b = NodePath("../../Limbs/LHand")
 softness = 0.01
@@ -236,14 +235,14 @@ softness = 0.01
 
 [node name="RElbow" type="PinJoint2D" parent="Joints" unique_id=458123447]
 unique_name_in_owner = true
-position = Vector2(35, 9)
+position = Vector2(38, 27)
 node_a = NodePath("../../Limbs/RUpperArm")
 node_b = NodePath("../../Limbs/RLowerArm")
 softness = 0.01
 
 [node name="RWrist" type="PinJoint2D" parent="Joints" unique_id=2086333967]
 unique_name_in_owner = true
-position = Vector2(35, 55)
+position = Vector2(39, 87)
 node_a = NodePath("../../Limbs/RLowerArm")
 node_b = NodePath("../../Limbs/RHand")
 softness = 0.01
