@@ -14,8 +14,8 @@ var is_grabbing := false
 # Energy variables
 @export var max_energy: float = 100.0
 @export var energy_recovery: float = 50.0
-@export var energy_timer_time: float = 1.0
-@export var energy_depleted_timer_time: float = 1.0
+@export var energy_timer_time: float = 0.5
+@export var energy_depleted_timer_time: float = 2.0
 var energy_timer: Timer
 var energy_depleted_timer: Timer
 var energy: float = max_energy
