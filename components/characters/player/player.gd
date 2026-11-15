@@ -5,22 +5,16 @@ extends Node2D
 @export var l_foot_strength := 5.0
 @export var r_hand_strength := 5.0
 @export var r_foot_strength := 5.0
-@export var l_hand_counterstrength := 10.0
-@export var l_foot_counterstrength := 10.0
-@export var r_hand_counterstrength := 10.0
-@export var r_foot_counterstrength := 10.0
+@export var l_hand_counterstrength := 5.0
+@export var l_foot_counterstrength := 5.0
+@export var r_hand_counterstrength := 5.0
+@export var r_foot_counterstrength := 5.0
 @export var pid_gain_p := 1.0
 @export var pid_gain_d := 10.0
 @export var max_impulse := 100.0
 
 # Energy
 @export var max_energy := 1000.0
-
-# Drawing
-@export var textures: Dictionary[StringName, Texture2D] = {
-    "Head": load("uid://ubwju5utahe4"),  # Otto
-}
-@export var color := Color.BLACK
 
 @onready var limbs := $Limbs
 @onready var joints := $Joints
@@ -66,7 +60,6 @@ var _prev_error := Vector2.ZERO
 
 
 func _process(_delta: float) -> void:
-    queue_redraw()
     _mouse_target = get_global_mouse_position()
 
 
@@ -115,46 +108,11 @@ func _physics_process(_delta: float) -> void:
                 else:
                     var counter_limb: RigidBody2D
                     if limb.name == "LHand":
-                        counter_limb = l_lower_arm
+                        counter_limb = l_upper_arm
                     elif limb.name == "LFoot":
-                        counter_limb = l_lower_leg
+                        counter_limb = l_upper_leg
                     elif limb.name == "RHand":
-                        counter_limb = r_lower_arm
+                        counter_limb = r_upper_arm
                     elif limb.name == "RFoot":
-                        counter_limb = r_lower_leg
+                        counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(-1 * counterstrength * (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse))
-
-
-func _draw_textured_circle(r: float, tex: Texture2D, segments := 32) -> void:
-    var pts := PackedVector2Array()
-    var uvs := PackedVector2Array()
-    for i in segments:
-        var u := Vector2.from_angle(TAU * i / segments)
-        pts.append(u * r)
-        uvs.append(u * 0.5 + Vector2(0.5, 0.5))
-    draw_colored_polygon(pts, Color.WHITE, uvs, tex)
-
-
-func _draw_corrugated_circle(proportion: float, r: float, poly_color: Color, segments := 160) -> void:
-    var pts := PackedVector2Array()
-    for i in segments:
-        var u := Vector2.from_angle(TAU * i / segments)
-        pts.append(u * r * (1 + proportion * sin(10 * TAU * i / segments)))
-    draw_colored_polygon(pts, poly_color)
-
-
-func _draw() -> void:
-    var inv := global_transform.affine_inverse()
-    for limb in limbs.get_children():
-        var tex: Texture2D = textures.get(limb.name)
-        for child in limb.get_children():
-            if not (child is CollisionShape2D and child.shape):
-                continue
-            draw_set_transform_matrix(inv * child.global_transform)
-            if limb.name in ["LHand", "RHand"]:
-                pass
-            elif tex:
-                _draw_textured_circle(child.shape.radius, tex)
-            else:
-                child.shape.draw(get_canvas_item(), color)
-    draw_set_transform_matrix(Transform2D.IDENTITY)
