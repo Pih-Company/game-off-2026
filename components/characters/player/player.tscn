@@ -7,13 +7,28 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
 radius = 25.0
 
+[sub_resource type="SphereMesh" id="SphereMesh_dc6tm"]
+radius = 25.0
+height = 50.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jxfx"]
 size = Vector2(50, 70)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qcb0d"]
+size = Vector3(50, 70, 1)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qcb0d"]
 height = 65.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qcb0d"]
+radius = 10.0
+height = 65.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jxfx"]
+height = 65.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dc6tm"]
+radius = 10.0
 height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_42y4n"]
@@ -25,16 +40,36 @@ height = 20.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wffr"]
 height = 50.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6wffr"]
+radius = 10.0
+height = 50.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hn4f5"]
 height = 50.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hn4f5"]
+radius = 10.0
+height = 50.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_dc6tm"]
-radius = 8.062258
+radius = 8.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_qcb0d"]
+radius = 8.0
+height = 16.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_42y4n"]
 height = 65.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kkjo8"]
+radius = 10.0
+height = 65.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dc6tm"]
+height = 65.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k8mmp"]
+radius = 10.0
 height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kkjo8"]
@@ -42,11 +77,23 @@ height = 65.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kkjo8"]
 height = 50.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x0p2c"]
+radius = 10.0
+height = 50.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k8mmp"]
 height = 50.0
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dro4v"]
+radius = 10.0
+height = 50.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6wffr"]
-radius = 8.062258
+radius = 8.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_kkjo8"]
+radius = 8.0
+height = 16.0
 
 [node name="Player" type="Node2D" unique_id=153948976]
 script = ExtResource("1_42y4n")
@@ -62,6 +109,9 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head" unique_id=1969302791]
 shape = SubResource("CircleShape2D_5jxfx")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Head" unique_id=1327445846]
+mesh = SubResource("SphereMesh_dc6tm")
+
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
 mass = 10.0
@@ -74,6 +124,9 @@ shape = SubResource("RectangleShape2D_5jxfx")
 offset = Vector2(0, -50)
 zoom = Vector2(2, 2)
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Torso" unique_id=2088740277]
+mesh = SubResource("BoxMesh_qcb0d")
+
 [node name="LUpperArm" type="RigidBody2D" parent="Limbs" unique_id=1667960088]
 unique_name_in_owner = true
 position = Vector2(-31.999998, -2.999999)
@@ -83,6 +136,9 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperArm" unique_id=258840834]
 shape = SubResource("CapsuleShape2D_qcb0d")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LUpperArm" unique_id=614350907]
+mesh = SubResource("CapsuleMesh_qcb0d")
+
 [node name="LLowerArm" type="RigidBody2D" parent="Limbs" unique_id=1283791978]
 unique_name_in_owner = true
 position = Vector2(-39, 57)
@@ -90,6 +146,9 @@ continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm" unique_id=1653104025]
 shape = SubResource("CapsuleShape2D_5jxfx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LLowerArm" unique_id=417188363]
+mesh = SubResource("CapsuleMesh_dc6tm")
 
 [node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
 unique_name_in_owner = true
@@ -112,6 +171,9 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperLeg" unique_id=620320907]
 shape = SubResource("CapsuleShape2D_6wffr")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LUpperLeg" unique_id=1852274352]
+mesh = SubResource("CapsuleMesh_6wffr")
+
 [node name="LLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=1966863946]
 unique_name_in_owner = true
 position = Vector2(-15, 94)
@@ -119,6 +181,9 @@ continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerLeg" unique_id=1803960348]
 shape = SubResource("CapsuleShape2D_hn4f5")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LLowerLeg" unique_id=920051736]
+mesh = SubResource("CapsuleMesh_hn4f5")
 
 [node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=1563119346]
 unique_name_in_owner = true
@@ -130,6 +195,9 @@ metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
 shape = SubResource("CircleShape2D_dc6tm")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LFoot" unique_id=1730159917]
+mesh = SubResource("SphereMesh_qcb0d")
+
 [node name="RUpperArm" type="RigidBody2D" parent="Limbs" unique_id=690206314]
 unique_name_in_owner = true
 position = Vector2(32, -3)
@@ -139,6 +207,9 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperArm" unique_id=747317916]
 shape = SubResource("CapsuleShape2D_42y4n")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RUpperArm" unique_id=255194164]
+mesh = SubResource("CapsuleMesh_kkjo8")
+
 [node name="RLowerArm" type="RigidBody2D" parent="Limbs" unique_id=638912797]
 unique_name_in_owner = true
 position = Vector2(39, 57)
@@ -146,6 +217,9 @@ continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm" unique_id=1720830120]
 shape = SubResource("CapsuleShape2D_dc6tm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RLowerArm" unique_id=1023881918]
+mesh = SubResource("CapsuleMesh_k8mmp")
 
 [node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
 unique_name_in_owner = true
@@ -168,6 +242,9 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperLeg" unique_id=383715966]
 shape = SubResource("CapsuleShape2D_kkjo8")
 
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RUpperLeg" unique_id=783026304]
+mesh = SubResource("CapsuleMesh_x0p2c")
+
 [node name="RLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=721908408]
 unique_name_in_owner = true
 position = Vector2(15, 94)
@@ -175,6 +252,9 @@ continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerLeg" unique_id=1981932822]
 shape = SubResource("CapsuleShape2D_k8mmp")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RLowerLeg" unique_id=1180555854]
+mesh = SubResource("CapsuleMesh_dro4v")
 
 [node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1570652740]
 unique_name_in_owner = true
@@ -185,6 +265,9 @@ metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
 shape = SubResource("CircleShape2D_6wffr")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RFoot" unique_id=2010108225]
+mesh = SubResource("SphereMesh_kkjo8")
 
 [node name="Joints" type="Node2D" parent="." unique_id=633070352]
 
@@ -230,6 +313,9 @@ position = Vector2(-15, 72)
 node_a = NodePath("../../Limbs/LUpperLeg")
 node_b = NodePath("../../Limbs/LLowerLeg")
 softness = 0.01
+angular_limit_enabled = true
+angular_limit_lower = -0.17453292
+angular_limit_upper = 0.17453292
 
 [node name="LAnkle" type="PinJoint2D" parent="Joints" unique_id=929842268]
 unique_name_in_owner = true
@@ -272,6 +358,8 @@ position = Vector2(15, 72)
 node_a = NodePath("../../Limbs/RUpperLeg")
 node_b = NodePath("../../Limbs/RLowerLeg")
 softness = 0.01
+angular_limit_enabled = true
+angular_limit_lower = -0.7853982
 
 [node name="RAnkle" type="PinJoint2D" parent="Joints" unique_id=1730337474]
 unique_name_in_owner = true
