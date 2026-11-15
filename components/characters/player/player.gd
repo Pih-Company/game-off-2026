@@ -108,8 +108,10 @@ func _physics_process(_delta: float) -> void:
             var error_d = error - _prev_error
             _prev_error = error
 
+            var base_impulse = (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse)
+
             if limb.can_move:
-                limb.apply_central_impulse(strength * (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse))
+                limb.apply_central_impulse(strength * base_impulse)
             else:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
@@ -123,4 +125,4 @@ func _physics_process(_delta: float) -> void:
                         counter_limb = r_upper_arm
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
-                    counter_limb.apply_central_impulse(-1 * counterstrength * (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse))
+                    counter_limb.apply_central_impulse(-counterstrength * base_impulse)
