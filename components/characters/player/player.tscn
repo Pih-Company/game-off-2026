@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_42y4n"]
 [ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/grabber.gd" id="2_42y4n"]
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/stopper.gd" id="3_dc6tm"]
+[ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
 radius = 25.0
@@ -367,3 +368,27 @@ position = Vector2(15, 119)
 node_a = NodePath("../../Limbs/RLowerLeg")
 node_b = NodePath("../../Limbs/RFoot")
 softness = 0.01
+
+[node name="LHandEnergyBar" parent="." unique_id=533220833 instance=ExtResource("3_kkjo8")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="RHandEnergyBar" parent="." unique_id=42454832 instance=ExtResource("3_kkjo8")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="LFootEnergyBar" parent="." unique_id=1543250253 instance=ExtResource("3_kkjo8")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="RFootEnergyBar" parent="." unique_id=885176340 instance=ExtResource("3_kkjo8")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0

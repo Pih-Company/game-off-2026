@@ -13,8 +13,12 @@ extends Node2D
 @export var pid_gain_d := 10.0
 @export var max_impulse := 100.0
 
-# Energy
-@export var max_energy := 1000.0
+# UI elements
+@export var energy_bar_offset: Vector2 = Vector2(30, 20)
+@onready var l_hand_bar: Control = $LHandEnergyBar
+@onready var r_hand_bar: Control = $RHandEnergyBar
+@onready var l_foot_bar: Control = $LFootEnergyBar
+@onready var r_foot_bar: Control = $RFootEnergyBar
 
 @onready var limbs := $Limbs
 @onready var joints := $Joints
@@ -48,12 +52,6 @@ extends Node2D
 @onready var r_knee: PinJoint2D = %RKnee
 @onready var r_ankle: PinJoint2D = %RAnkle
 
-
-var l_hand_energy := max_energy
-var r_hand_energy := max_energy
-var l_foot_energy := max_energy
-var r_foot_energy := max_energy
-
 # var _drag := Vector2.ZERO
 var _mouse_target := Vector2.ZERO
 var _prev_error := Vector2.ZERO
@@ -61,6 +59,16 @@ var _prev_error := Vector2.ZERO
 
 func _process(_delta: float) -> void:
     _mouse_target = get_global_mouse_position()
+
+    l_hand_bar.position = l_hand.position - energy_bar_offset
+    r_hand_bar.position = r_hand.position + energy_bar_offset
+    l_foot_bar.position = l_foot.position - energy_bar_offset
+    r_foot_bar.position = r_foot.position + energy_bar_offset
+
+    l_hand_bar.change_value(l_hand.energy_proportion())
+    r_hand_bar.change_value(r_hand.energy_proportion())
+    l_foot_bar.change_value(l_foot.energy_proportion())
+    r_foot_bar.change_value(r_foot.energy_proportion())
 
 
 func _physics_process(_delta: float) -> void:
