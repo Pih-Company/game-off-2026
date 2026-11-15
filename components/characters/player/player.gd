@@ -54,7 +54,12 @@ extends Node2D
 
 # var _drag := Vector2.ZERO
 var _mouse_target := Vector2.ZERO
-var _prev_error := Vector2.ZERO
+var _prev_error := {
+    "LHand": Vector2.ZERO,
+    "RHand": Vector2.ZERO,
+    "LFoot": Vector2.ZERO,
+    "RFoot": Vector2.ZERO,
+}
 
 
 func _process(_delta: float) -> void:
@@ -72,31 +77,35 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-    var limb: RigidBody2D = null
-    var strength: float
-    var counterstrength: float
+    var arr_limbs: Array[RigidBody2D] = []
+    var arr_strengths: Array[float] = []
+    var arr_counterstrengths: Array[float] = []
 
     if Input.is_action_pressed("player.hand_left"):
-        limb = l_hand
-        strength = l_hand_strength
-        counterstrength = l_hand_counterstrength
+        arr_limbs.append(l_hand)
+        arr_strengths.append(l_hand_strength)
+        arr_counterstrengths.append(l_hand_counterstrength)
 
     if Input.is_action_pressed("player.hand_right"):
-        limb = r_hand
-        strength = r_hand_strength
-        counterstrength = r_hand_counterstrength
+        arr_limbs.append(r_hand)
+        arr_strengths.append(r_hand_strength)
+        arr_counterstrengths.append(r_hand_counterstrength)
 
     if Input.is_action_pressed("player.foot_left"):
-        limb = l_foot
-        strength = l_foot_strength
-        counterstrength = l_foot_counterstrength
+        arr_limbs.append(l_foot)
+        arr_strengths.append(l_foot_strength)
+        arr_counterstrengths.append(l_foot_counterstrength)
 
     if Input.is_action_pressed("player.foot_right"):
-        limb = r_foot
-        strength = r_foot_strength
-        counterstrength = r_foot_counterstrength
+        arr_limbs.append(r_foot)
+        arr_strengths.append(r_foot_strength)
+        arr_counterstrengths.append(r_foot_counterstrength)
 
-    if limb:
+    for i in range(len(arr_limbs)):
+        var limb = arr_limbs[i]
+        var strength = arr_strengths[i]
+        var counterstrength = arr_counterstrengths[i]
+
         if Input.is_action_pressed("player.action"):
             if limb is HoldGrabber and limb.can_grab:
                 limb.grab()
@@ -105,10 +114,11 @@ func _physics_process(_delta: float) -> void:
                 limb.stop()
         else:
             var error = _mouse_target - limb.global_position
-            var error_d = error - _prev_error
-            _prev_error = error
+            var error_d = error - _prev_error[limb.name]
+            _prev_error[limb.name] = error
 
             var base_impulse = (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse)
+            print("%s impulse: %f" % [limb.name, base_impulse.length()])
 
             if limb.can_move:
                 limb.apply_central_impulse(strength * base_impulse)
