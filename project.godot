@@ -70,6 +70,7 @@ player.block_hold={
 
 2d_physics/layer_1="Global"
 2d_physics/layer_2="Arms"
+2d_physics/layer_3="Torso"
 
 [physics]
 
