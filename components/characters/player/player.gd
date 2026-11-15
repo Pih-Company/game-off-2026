@@ -53,7 +53,10 @@ extends Node2D
 @onready var r_ankle: PinJoint2D = %RAnkle
 
 
-var energy := max_energy
+var l_hand_energy := max_energy
+var r_hand_energy := max_energy
+var l_foot_energy := max_energy
+var r_foot_energy := max_energy
 var _drag := Vector2.ZERO
 
 
