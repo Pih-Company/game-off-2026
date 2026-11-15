@@ -13,7 +13,7 @@ extends Node2D
 @export var pid_gain_d := 10.0
 @export var max_impulse := 100.0
 
-@export var movement_efficiency := 0
+@export var movement_efficiency := 0.1
 @export var movement_energy_expenditure_multiplier := 1.0
 
 # UI elements
