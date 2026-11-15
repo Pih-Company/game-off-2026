@@ -56,6 +56,7 @@ extends Node2D
 @onready var r_ankle: PinJoint2D = %RAnkle
 
 # var _drag := Vector2.ZERO
+var _num_holding := 0
 var _mouse_target := Vector2.ZERO
 var _prev_error := {
     "LHand": Vector2.ZERO,
@@ -83,6 +84,7 @@ func _physics_process(delta: float) -> void:
     var arr_limbs: Array[RigidBody2D] = []
     var arr_strengths: Array[float] = []
     var arr_counterstrengths: Array[float] = []
+
 
     if Input.is_action_pressed("player.hand_left"):
         arr_limbs.append(l_hand)
@@ -112,9 +114,11 @@ func _physics_process(delta: float) -> void:
         if Input.is_action_pressed("player.action"):
             if limb is HoldGrabber and limb.can_grab:
                 limb.grab()
+                _num_holding += 1
 
             if limb is HoldStopper and limb.can_stop:
                 limb.stop()
+                _num_holding += 1
         else:
             var error = _mouse_target - limb.global_position
             var error_d = error - _prev_error[limb.name]
@@ -129,6 +133,7 @@ func _physics_process(delta: float) -> void:
             if limb.is_grabbing:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
+                    _num_holding -= 1
                 else:
                     var counter_limb: RigidBody2D
                     if limb.name == "LHand":
@@ -140,3 +145,11 @@ func _physics_process(delta: float) -> void:
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(-counterstrength * base_impulse)
+
+    # var hold_energy_multiplier_den: int = 0
+    # for limb in [l_hand, r_hand, l_foot, r_foot]:
+    #     hold_energy_multiplier_den += int(limb.is_grabbing)
+    # var hold_energy_multiplier = 1.0 / hold_energy_multiplier_den
+    var hold_energy_multiplier = 4.0 / clamp(_num_holding, 1, 4)
+    for limb in [l_hand, r_hand, l_foot, r_foot]:
+        limb.hold_energy_multiplier = hold_energy_multiplier
