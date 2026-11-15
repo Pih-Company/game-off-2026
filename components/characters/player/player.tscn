@@ -314,9 +314,6 @@ position = Vector2(-15, 72)
 node_a = NodePath("../../Limbs/LUpperLeg")
 node_b = NodePath("../../Limbs/LLowerLeg")
 softness = 0.01
-angular_limit_enabled = true
-angular_limit_lower = -0.17453292
-angular_limit_upper = 0.17453292
 
 [node name="LAnkle" type="PinJoint2D" parent="Joints" unique_id=929842268]
 unique_name_in_owner = true
@@ -359,8 +356,6 @@ position = Vector2(15, 72)
 node_a = NodePath("../../Limbs/RUpperLeg")
 node_b = NodePath("../../Limbs/RLowerLeg")
 softness = 0.01
-angular_limit_enabled = true
-angular_limit_lower = -0.7853982
 
 [node name="RAnkle" type="PinJoint2D" parent="Joints" unique_id=1730337474]
 unique_name_in_owner = true
