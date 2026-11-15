@@ -8,7 +8,7 @@ const THRESHOLD: float = 1.0
 var timer: Timer
 var can_move := true
 var can_stop := false
-var is_stopping := false
+var is_grabbing := false
 
 # Energy variables
 @export var max_energy: float = 1000.0
@@ -39,14 +39,14 @@ func _physics_process(_delta: float) -> void:
 
 
 func can_release() -> bool:
-    return is_stopping and timer.is_stopped()
+    return is_grabbing and timer.is_stopped()
 
 
 func stop() -> void:
-    if is_stopping:
+    if is_grabbing:
         return
     print("Stopper is stopping")
-    is_stopping = true
+    is_grabbing = true
     can_move = false
     set_deferred("freeze", true)
     timer.start()
@@ -56,6 +56,6 @@ func release() -> void:
     if not can_release():
         return
     print("Stopper is releasing")
-    is_stopping = false
+    is_grabbing = false
     can_move = true
     set_deferred("freeze", false)
