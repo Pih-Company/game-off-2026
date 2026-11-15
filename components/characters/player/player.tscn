@@ -18,6 +18,10 @@ height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_42y4n"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_x0lae"]
+radius = 10.0
+height = 20.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wffr"]
 height = 50.0
 
@@ -67,6 +71,8 @@ continuous_cd = 2
 shape = SubResource("RectangleShape2D_5jxfx")
 
 [node name="Camera2D" type="Camera2D" parent="Limbs/Torso" unique_id=1650704516]
+offset = Vector2(0, -50)
+zoom = Vector2(2, 2)
 
 [node name="LUpperArm" type="RigidBody2D" parent="Limbs" unique_id=1667960088]
 unique_name_in_owner = true
@@ -94,6 +100,9 @@ metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
 shape = SubResource("CircleShape2D_42y4n")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LHand" unique_id=600694935]
+mesh = SubResource("SphereMesh_x0lae")
 
 [node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
 unique_name_in_owner = true
@@ -147,6 +156,9 @@ metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
 shape = SubResource("CircleShape2D_kkjo8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RHand" unique_id=775662071]
+mesh = SubResource("SphereMesh_x0lae")
 
 [node name="RUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=894916817]
 unique_name_in_owner = true

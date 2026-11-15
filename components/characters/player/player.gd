@@ -1,15 +1,17 @@
 extends Node2D
 
 # Movement
-@export var l_hand_strength := 10.0
-@export var l_foot_strength := 10.0
-@export var r_hand_strength := 10.0
-@export var r_foot_strength := 10.0
-@export var l_hand_counterstrength := 50.0
-@export var l_foot_counterstrength := 50.0
-@export var r_hand_counterstrength := 50.0
-@export var r_foot_counterstrength := 50.0
-@export var max_impulse := 2000.0
+@export var l_hand_strength := 5.0
+@export var l_foot_strength := 5.0
+@export var r_hand_strength := 5.0
+@export var r_foot_strength := 5.0
+@export var l_hand_counterstrength := 10.0
+@export var l_foot_counterstrength := 10.0
+@export var r_hand_counterstrength := 10.0
+@export var r_foot_counterstrength := 10.0
+@export var pid_gain_p := 1.0
+@export var pid_gain_d := 10.0
+@export var max_impulse := 100.0
 
 # Energy
 @export var max_energy := 1000.0
@@ -57,22 +59,18 @@ var l_hand_energy := max_energy
 var r_hand_energy := max_energy
 var l_foot_energy := max_energy
 var r_foot_energy := max_energy
-var _drag := Vector2.ZERO
 
-
-func _input(event: InputEvent) -> void:
-    if event is InputEventMouseMotion:
-        _drag += event.relative
+# var _drag := Vector2.ZERO
+var _mouse_target := Vector2.ZERO
+var _prev_error := Vector2.ZERO
 
 
 func _process(_delta: float) -> void:
     queue_redraw()
+    _mouse_target = get_global_mouse_position()
 
 
 func _physics_process(_delta: float) -> void:
-    var d := _drag
-    _drag = Vector2.ZERO
-
     var limb: RigidBody2D = null
     var strength: float
     var counterstrength: float
@@ -105,8 +103,12 @@ func _physics_process(_delta: float) -> void:
             if limb is HoldStopper and limb.can_stop:
                 limb.stop()
         else:
+            var error = _mouse_target - limb.global_position
+            var error_d = error - _prev_error
+            _prev_error = error
+
             if limb.can_move:
-                limb.apply_central_impulse((strength * d).limit_length(max_impulse))
+                limb.apply_central_impulse(strength * (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse))
             else:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
@@ -120,7 +122,7 @@ func _physics_process(_delta: float) -> void:
                         counter_limb = r_lower_arm
                     elif limb.name == "RFoot":
                         counter_limb = r_lower_leg
-                    counter_limb.apply_central_impulse((-1 * counterstrength * d).limit_length(max_impulse))
+                    counter_limb.apply_central_impulse(-1 * counterstrength * (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse))
 
 
 func _draw_textured_circle(r: float, tex: Texture2D, segments := 32) -> void:
@@ -133,6 +135,14 @@ func _draw_textured_circle(r: float, tex: Texture2D, segments := 32) -> void:
     draw_colored_polygon(pts, Color.WHITE, uvs, tex)
 
 
+func _draw_corrugated_circle(proportion: float, r: float, poly_color: Color, segments := 160) -> void:
+    var pts := PackedVector2Array()
+    for i in segments:
+        var u := Vector2.from_angle(TAU * i / segments)
+        pts.append(u * r * (1 + proportion * sin(10 * TAU * i / segments)))
+    draw_colored_polygon(pts, poly_color)
+
+
 func _draw() -> void:
     var inv := global_transform.affine_inverse()
     for limb in limbs.get_children():
@@ -141,7 +151,9 @@ func _draw() -> void:
             if not (child is CollisionShape2D and child.shape):
                 continue
             draw_set_transform_matrix(inv * child.global_transform)
-            if tex:
+            if limb.name in ["LHand", "RHand"]:
+                pass
+            elif tex:
                 _draw_textured_circle(child.shape.radius, tex)
             else:
                 child.shape.draw(get_canvas_item(), color)
