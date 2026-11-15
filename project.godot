@@ -73,3 +73,10 @@ player.block_hold={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+
+global_time_msec={
+"type": "float",
+"value": 0.0
+}
