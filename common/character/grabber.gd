@@ -18,7 +18,7 @@ var is_grabbing := false
 @export var energy_depleted_timer_time: float = 2.0
 var energy_timer: Timer
 var energy_depleted_timer: Timer
-var energy: float = max_energy
+@onready var energy: float = max_energy
 var hold_energy_cost: float = 0.0
 var hold_energy_multiplier: float = 1.0
 

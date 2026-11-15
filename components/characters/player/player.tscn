@@ -104,6 +104,8 @@ script = ExtResource("1_42y4n")
 [node name="Head" type="RigidBody2D" parent="Limbs" unique_id=1690116943]
 unique_name_in_owner = true
 position = Vector2(0, -58)
+collision_layer = 4
+collision_mask = 5
 mass = 5.0
 continuous_cd = 2
 
@@ -115,6 +117,8 @@ mesh = SubResource("SphereMesh_dc6tm")
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 5
 mass = 10.0
 continuous_cd = 2
 
@@ -132,6 +136,7 @@ mesh = SubResource("BoxMesh_qcb0d")
 unique_name_in_owner = true
 position = Vector2(-31.999998, -2.999999)
 rotation = 0.2617994
+collision_layer = 2
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperArm" unique_id=258840834]
@@ -143,6 +148,7 @@ mesh = SubResource("CapsuleMesh_qcb0d")
 [node name="LLowerArm" type="RigidBody2D" parent="Limbs" unique_id=1283791978]
 unique_name_in_owner = true
 position = Vector2(-39, 57)
+collision_layer = 2
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm" unique_id=1653104025]
@@ -154,8 +160,10 @@ mesh = SubResource("CapsuleMesh_dc6tm")
 [node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
 unique_name_in_owner = true
 position = Vector2(-39, 95)
+collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
+max_energy = 1000.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
@@ -167,6 +175,8 @@ mesh = SubResource("SphereMesh_x0lae")
 [node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
 unique_name_in_owner = true
 position = Vector2(-15, 52)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperLeg" unique_id=620320907]
@@ -178,6 +188,8 @@ mesh = SubResource("CapsuleMesh_6wffr")
 [node name="LLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=1966863946]
 unique_name_in_owner = true
 position = Vector2(-15, 94)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerLeg" unique_id=1803960348]
@@ -189,6 +201,8 @@ mesh = SubResource("CapsuleMesh_hn4f5")
 [node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=1563119346]
 unique_name_in_owner = true
 position = Vector2(-15, 124)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
@@ -203,6 +217,7 @@ mesh = SubResource("SphereMesh_qcb0d")
 unique_name_in_owner = true
 position = Vector2(32, -3)
 rotation = -0.2617994
+collision_layer = 2
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperArm" unique_id=747317916]
@@ -214,6 +229,7 @@ mesh = SubResource("CapsuleMesh_kkjo8")
 [node name="RLowerArm" type="RigidBody2D" parent="Limbs" unique_id=638912797]
 unique_name_in_owner = true
 position = Vector2(39, 57)
+collision_layer = 2
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm" unique_id=1720830120]
@@ -225,8 +241,10 @@ mesh = SubResource("CapsuleMesh_k8mmp")
 [node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
 unique_name_in_owner = true
 position = Vector2(39, 95)
+collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
+max_energy = 1000.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
@@ -238,6 +256,8 @@ mesh = SubResource("SphereMesh_x0lae")
 [node name="RUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=894916817]
 unique_name_in_owner = true
 position = Vector2(15, 52)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperLeg" unique_id=383715966]
@@ -249,6 +269,8 @@ mesh = SubResource("CapsuleMesh_x0p2c")
 [node name="RLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=721908408]
 unique_name_in_owner = true
 position = Vector2(15, 94)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerLeg" unique_id=1981932822]
@@ -260,6 +282,8 @@ mesh = SubResource("CapsuleMesh_dro4v")
 [node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1570652740]
 unique_name_in_owner = true
 position = Vector2(15, 124)
+collision_layer = 4
+collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
