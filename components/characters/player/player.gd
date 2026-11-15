@@ -13,6 +13,9 @@ extends Node2D
 @export var pid_gain_d := 10.0
 @export var max_impulse := 100.0
 
+@export var movement_efficiency := 0
+@export var movement_energy_expenditure_multiplier := 1.0
+
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
 @onready var l_hand_bar: Control = $LHandEnergyBar
@@ -76,7 +79,7 @@ func _process(_delta: float) -> void:
     r_foot_bar.change_value(r_foot.energy_proportion())
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
     var arr_limbs: Array[RigidBody2D] = []
     var arr_strengths: Array[float] = []
     var arr_counterstrengths: Array[float] = []
@@ -118,11 +121,12 @@ func _physics_process(_delta: float) -> void:
             _prev_error[limb.name] = error
 
             var base_impulse = (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse)
-            print("%s impulse: %f" % [limb.name, base_impulse.length()])
+            limb.update_energy(-(1.0 - movement_efficiency) * movement_energy_expenditure_multiplier * delta * base_impulse.length())
 
             if limb.can_move:
                 limb.apply_central_impulse(strength * base_impulse)
-            else:
+
+            if limb.is_grabbing:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
                 else:
