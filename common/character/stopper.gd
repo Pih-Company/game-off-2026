@@ -15,6 +15,7 @@ var is_grabbing := false
 @export var energy_recovery: float = 10.0
 var energy: float = max_energy
 var hold_energy_cost: float = 0.0
+var hold_energy_multiplier: float = 1.0
 
 
 func _ready() -> void:
