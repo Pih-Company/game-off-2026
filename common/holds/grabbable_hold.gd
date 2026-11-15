@@ -2,12 +2,13 @@ class_name GrabbableHold
 extends Area2D
 
 @export var color: Color = Color.BLUE
-@export var energy_cost: float = 1.0
+@export var energy_cost: float = 10.0
 
 
 func on_body_entered(body: RigidBody2D) -> void:
     if body is HoldGrabber:
         body.can_grab = true
+        body.hold_energy_cost = energy_cost
     if body is HoldStopper:
         body.can_stop = true
 
@@ -15,6 +16,7 @@ func on_body_entered(body: RigidBody2D) -> void:
 func on_body_exited(body: RigidBody2D) -> void:
     if body is HoldGrabber:
         body.can_grab = false
+        body.hold_energy_cost = 0.0
     if body is HoldStopper:
         body.can_stop = false
 
