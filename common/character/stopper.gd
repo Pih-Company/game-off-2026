@@ -33,14 +33,7 @@ func energy_proportion() -> float:
     return energy / max_energy
 
 
-func _physics_process(delta: float) -> void:
-    # if is_stopping:
-    #     # Use passive energy while holding
-    #     update_energy(-delta * hold_energy_cost)
-    # else:
-    #     # Recover energy while not holding
-    #     update_energy(delta * energy_recovery)
-
+func _physics_process(_delta: float) -> void:
     if energy <= THRESHOLD:
         release()
 
