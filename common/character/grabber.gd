@@ -20,6 +20,7 @@ var energy_timer: Timer
 var energy_depleted_timer: Timer
 var energy: float = max_energy
 var hold_energy_cost: float = 0.0
+var hold_energy_multiplier: float = 1.0
 
 
 func _on_energy_depleted_timer_timeout() -> void:
@@ -58,7 +59,7 @@ func energy_proportion() -> float:
 func _physics_process(delta: float) -> void:
     if is_grabbing:
         # Use passive energy while holding
-        update_energy(-delta * hold_energy_cost)
+        update_energy(-delta * hold_energy_multiplier * hold_energy_cost)
     else:
         # Recover energy while not holding
         if energy_timer.is_stopped() and energy_depleted_timer.is_stopped():
