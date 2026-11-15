@@ -13,7 +13,7 @@ var is_grabbing := false
 # Energy variables
 @export var max_energy: float = 1000.0
 @export var energy_recovery: float = 10.0
-var energy: float = max_energy
+@onready var energy: float = max_energy
 var hold_energy_cost: float = 0.0
 var hold_energy_multiplier: float = 1.0
 

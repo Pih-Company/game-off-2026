@@ -150,6 +150,6 @@ func _physics_process(delta: float) -> void:
     # for limb in [l_hand, r_hand, l_foot, r_foot]:
     #     hold_energy_multiplier_den += int(limb.is_grabbing)
     # var hold_energy_multiplier = 1.0 / hold_energy_multiplier_den
-    var hold_energy_multiplier = 4.0 / clamp(_num_holding, 1, 4)
+    var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
     for limb in [l_hand, r_hand, l_foot, r_foot]:
         limb.hold_energy_multiplier = hold_energy_multiplier
