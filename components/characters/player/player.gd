@@ -62,6 +62,7 @@ extends Node2D
 
 # var _drag := Vector2.ZERO
 var _is_grounded := false
+var _is_grabbing := false
 var _num_holding := 0
 var _mouse_target := Vector2.ZERO
 var _prev_error := {
@@ -104,6 +105,8 @@ func _process(_delta: float) -> void:
     l_foot_bar.change_value(l_foot.energy_proportion())
     r_foot_bar.change_value(r_foot.energy_proportion())
 
+    _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
+
 
 func _physics_process(delta: float) -> void:
     var arr_limbs: Array[RigidBody2D] = []
@@ -138,10 +141,8 @@ func _physics_process(delta: float) -> void:
 
     var _strength_divider = 4.0
     if _is_grounded:
-        print("Player is grounded")
         _strength_divider = 1.0
-    elif [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
-        print("Player is grabbing")
+    elif _is_grabbing:
         _strength_divider = 2.0
 
     for i in range(len(arr_limbs)):
