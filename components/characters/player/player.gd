@@ -65,6 +65,7 @@ extends Node2D
 var _is_grounded := false
 var _is_grabbing := false
 var _num_holding := 0
+var _num_grounded := 0
 var _mouse_target := Vector2.ZERO
 var _prev_error := {
     "LHand": Vector2.ZERO,
@@ -75,11 +76,12 @@ var _prev_error := {
 
 
 func _on_ground_detector_enter(_body: Node2D) -> void:
-    _is_grounded = true
+    # _is_grounded = true
+    _num_grounded += 1
 
 
 func _on_ground_detector_exit(_body: Node2D) -> void:
-    _is_grounded = false
+    _num_grounded -= 1
 
 
 func _ready() -> void:
@@ -106,7 +108,9 @@ func _process(_delta: float) -> void:
     l_foot_bar.change_value(l_foot.energy_proportion())
     r_foot_bar.change_value(r_foot.energy_proportion())
 
-    _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
+    # _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
+    _is_grabbing = _num_holding > 0
+    _is_grounded = _num_grounded > 0
 
 
 func _physics_process(delta: float) -> void:
@@ -151,14 +155,16 @@ func _physics_process(delta: float) -> void:
         var strength = arr_strengths[i] / _strength_divider
         var counterstrength = arr_counterstrengths[i] / _strength_divider
 
-        if Input.is_action_pressed("player.action"):
+        if Input.is_action_just_pressed("player.action"):
             if limb is HoldGrabber and limb.can_grab:
+                if not limb.is_grabbing:
+                    _num_holding += 1
                 limb.grab()
-                _num_holding += 1
 
             if limb is HoldStopper and limb.can_stop:
+                if not limb.is_grabbing:
+                    _num_holding += 1
                 limb.stop()
-                _num_holding += 1
         else:
             var error = _mouse_target - limb.global_position
             var error_d = error - _prev_error[limb.name]
