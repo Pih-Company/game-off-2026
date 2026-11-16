@@ -112,8 +112,8 @@ script = ExtResource("1_42y4n")
 [node name="Head" type="RigidBody2D" parent="Limbs" unique_id=1690116943]
 unique_name_in_owner = true
 position = Vector2(0, -58)
-collision_layer = 4
-collision_mask = 5
+collision_layer = 8
+collision_mask = 9
 mass = 5.0
 continuous_cd = 2
 
@@ -125,8 +125,8 @@ mesh = SubResource("SphereMesh_dc6tm")
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
-collision_layer = 4
-collision_mask = 5
+collision_layer = 8
+collision_mask = 9
 mass = 10.0
 continuous_cd = 2
 

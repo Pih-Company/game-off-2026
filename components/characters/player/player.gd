@@ -1,10 +1,10 @@
 extends Node2D
 
 # Movement
-@export var l_hand_strength := 5.0
-@export var l_foot_strength := 5.0
-@export var r_hand_strength := 5.0
-@export var r_foot_strength := 5.0
+@export var l_hand_strength := 4.0
+@export var l_foot_strength := 4.0
+@export var r_hand_strength := 4.0
+@export var r_foot_strength := 4.0
 @export var l_hand_counterstrength := 5.0
 @export var l_foot_counterstrength := 5.0
 @export var r_hand_counterstrength := 5.0
@@ -131,10 +131,18 @@ func _physics_process(delta: float) -> void:
         arr_strengths.append(r_foot_strength)
         arr_counterstrengths.append(r_foot_counterstrength)
 
-    var _strength_divider = 5.0
-    if _is_grounded or [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
-        print("Player is grounded or grabbing!")
+    # var _strength_divider = 5.0
+    # if _is_grounded or [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
+    #     print("Player is grounded or grabbing!")
+    #     _strength_divider = 1.0
+
+    var _strength_divider = 4.0
+    if _is_grounded:
+        print("Player is grounded")
         _strength_divider = 1.0
+    elif [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
+        print("Player is grabbing")
+        _strength_divider = 2.0
 
     for i in range(len(arr_limbs)):
         var limb = arr_limbs[i]
@@ -174,7 +182,7 @@ func _physics_process(delta: float) -> void:
                         counter_limb = r_upper_arm
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
-                    counter_limb.apply_central_impulse(-counterstrength * base_impulse)
+                    counter_limb.apply_central_impulse(counterstrength * base_impulse)
 
     # var hold_energy_multiplier_den: int = 0
     # for limb in [l_hand, r_hand, l_foot, r_foot]:
