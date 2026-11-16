@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/grabber.gd" id="2_42y4n"]
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/stopper.gd" id="3_dc6tm"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
+[ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_k8mmp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
 radius = 25.0
@@ -445,3 +446,7 @@ offset_left = -64.0
 offset_top = -69.0
 offset_right = -64.0
 offset_bottom = -69.0
+
+[node name="DebugPlayerInfo" parent="." unique_id=1368442391 node_paths=PackedStringArray("player") instance=ExtResource("5_k8mmp")]
+unique_name_in_owner = true
+player = NodePath("..")
