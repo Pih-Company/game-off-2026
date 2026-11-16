@@ -24,6 +24,8 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_kucch")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2133564112]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=647007044]
@@ -69,6 +71,19 @@ layout_mode = 2
 text = "num_holding"
 
 [node name="Value" type="Label" parent="MarginContainer/VBoxContainer/NumHolding" unique_id=976249874]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="NumGrounded" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2022562382]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/NumGrounded" unique_id=354054591]
+layout_mode = 2
+text = "num_grounded"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/NumGrounded" unique_id=947263045]
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
