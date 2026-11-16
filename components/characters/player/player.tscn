@@ -38,6 +38,9 @@ height = 65.0
 radius = 10.0
 height = 20.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hn4f5"]
+radius = 12.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wffr"]
 height = 50.0
 
@@ -59,6 +62,8 @@ radius = 8.0
 radius = 8.0
 height = 16.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_qcb0d"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_42y4n"]
 height = 65.0
 
@@ -74,6 +79,9 @@ radius = 10.0
 height = 65.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kkjo8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k8mmp"]
+radius = 12.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kkjo8"]
 height = 50.0
@@ -164,6 +172,7 @@ collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 max_energy = 1000.0
+energy_recovery = 100.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
@@ -171,6 +180,11 @@ shape = SubResource("CircleShape2D_42y4n")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LHand" unique_id=600694935]
 mesh = SubResource("SphereMesh_x0lae")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/LHand" unique_id=347118541]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand/GroundDetector" unique_id=471916781]
+shape = SubResource("CircleShape2D_hn4f5")
 
 [node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
 unique_name_in_owner = true
@@ -205,6 +219,8 @@ collision_layer = 4
 collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
+max_energy = 500.0
+energy_recovery = 100.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
@@ -212,6 +228,11 @@ shape = SubResource("CircleShape2D_dc6tm")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LFoot" unique_id=1730159917]
 mesh = SubResource("SphereMesh_qcb0d")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/LFoot" unique_id=566524109]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot/GroundDetector" unique_id=1440079581]
+shape = SubResource("CircleShape2D_qcb0d")
 
 [node name="RUpperArm" type="RigidBody2D" parent="Limbs" unique_id=690206314]
 unique_name_in_owner = true
@@ -245,6 +266,7 @@ collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 max_energy = 1000.0
+energy_recovery = 100.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
@@ -252,6 +274,11 @@ shape = SubResource("CircleShape2D_kkjo8")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RHand" unique_id=775662071]
 mesh = SubResource("SphereMesh_x0lae")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/RHand" unique_id=1470626273]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand/GroundDetector" unique_id=1333854617]
+shape = SubResource("CircleShape2D_k8mmp")
 
 [node name="RUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=894916817]
 unique_name_in_owner = true
@@ -286,6 +313,8 @@ collision_layer = 4
 collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
+max_energy = 500.0
+energy_recovery = 100.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
@@ -293,6 +322,11 @@ shape = SubResource("CircleShape2D_6wffr")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RFoot" unique_id=2010108225]
 mesh = SubResource("SphereMesh_kkjo8")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/RFoot" unique_id=958445735]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot/GroundDetector" unique_id=1855399415]
+shape = SubResource("CircleShape2D_qcb0d")
 
 [node name="Joints" type="Node2D" parent="." unique_id=633070352]
 

@@ -41,6 +41,11 @@ extends Node2D
 @onready var r_lower_leg: RigidBody2D = %RLowerLeg
 @onready var r_foot: RigidBody2D = %RFoot
 
+@onready var l_hand_ground_detector: Area2D = %LHand/GroundDetector
+@onready var r_hand_ground_detector: Area2D = %RHand/GroundDetector
+@onready var l_foot_ground_detector: Area2D = %LFoot/GroundDetector
+@onready var r_foot_ground_detector: Area2D = %RFoot/GroundDetector
+
 @onready var neck: PinJoint2D = %Neck
 @onready var l_shoulder: PinJoint2D = %LShoulder
 @onready var l_elbow: PinJoint2D = %LElbow
@@ -56,6 +61,7 @@ extends Node2D
 @onready var r_ankle: PinJoint2D = %RAnkle
 
 # var _drag := Vector2.ZERO
+var _is_grounded := false
 var _num_holding := 0
 var _mouse_target := Vector2.ZERO
 var _prev_error := {
@@ -64,6 +70,25 @@ var _prev_error := {
     "LFoot": Vector2.ZERO,
     "RFoot": Vector2.ZERO,
 }
+
+
+func _on_ground_detector_enter(_body: Node2D) -> void:
+    _is_grounded = true
+
+
+func _on_ground_detector_exit(_body: Node2D) -> void:
+    _is_grounded = false
+
+
+func _ready() -> void:
+    l_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    r_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    l_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    r_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    l_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    l_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    r_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
 
 
 func _process(_delta: float) -> void:
@@ -106,10 +131,15 @@ func _physics_process(delta: float) -> void:
         arr_strengths.append(r_foot_strength)
         arr_counterstrengths.append(r_foot_counterstrength)
 
+    var _strength_divider = 5.0
+    if _is_grounded or [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
+        print("Player is grounded or grabbing!")
+        _strength_divider = 1.0
+
     for i in range(len(arr_limbs)):
         var limb = arr_limbs[i]
-        var strength = arr_strengths[i]
-        var counterstrength = arr_counterstrengths[i]
+        var strength = arr_strengths[i] / _strength_divider
+        var counterstrength = arr_counterstrengths[i] / _strength_divider
 
         if Input.is_action_pressed("player.action"):
             if limb is HoldGrabber and limb.can_grab:
