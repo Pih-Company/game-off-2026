@@ -76,12 +76,19 @@ var _prev_error := {
 
 
 func _on_ground_detector_enter(_body: Node2D) -> void:
-    # _is_grounded = true
     _num_grounded += 1
 
 
 func _on_ground_detector_exit(_body: Node2D) -> void:
     _num_grounded -= 1
+
+
+func _on_grabbed() -> void:
+    _num_holding += 1
+
+
+func _on_released() -> void:
+    _num_holding -= 1
 
 
 func _ready() -> void:
@@ -93,6 +100,15 @@ func _ready() -> void:
     r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
     l_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
     r_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
+
+    l_hand.grabbed.connect(_on_grabbed)
+    r_hand.grabbed.connect(_on_grabbed)
+    l_foot.grabbed.connect(_on_grabbed)
+    r_foot.grabbed.connect(_on_grabbed)
+    l_hand.released.connect(_on_released)
+    r_hand.released.connect(_on_released)
+    l_foot.released.connect(_on_released)
+    r_foot.released.connect(_on_released)
 
 
 func _process(_delta: float) -> void:
@@ -139,11 +155,6 @@ func _physics_process(delta: float) -> void:
         arr_strengths.append(r_foot_strength)
         arr_counterstrengths.append(r_foot_counterstrength)
 
-    # var _strength_divider = 5.0
-    # if _is_grounded or [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing):
-    #     print("Player is grounded or grabbing!")
-    #     _strength_divider = 1.0
-
     var _strength_divider = 4.0
     if _is_grounded:
         _strength_divider = 1.0
@@ -156,15 +167,8 @@ func _physics_process(delta: float) -> void:
         var counterstrength = arr_counterstrengths[i] / _strength_divider
 
         if Input.is_action_just_pressed("player.action"):
-            if limb is HoldGrabber and limb.can_grab:
-                if not limb.is_grabbing:
-                    _num_holding += 1
+            if limb is HoldActionComponent and limb.can_grab:
                 limb.grab()
-
-            if limb is HoldStopper and limb.can_stop:
-                if not limb.is_grabbing:
-                    _num_holding += 1
-                limb.stop()
         else:
             var error = _mouse_target - limb.global_position
             var error_d = error - _prev_error[limb.name]
@@ -179,7 +183,6 @@ func _physics_process(delta: float) -> void:
             if limb.is_grabbing:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
                     limb.release()
-                    _num_holding -= 1
                 else:
                     var counter_limb: RigidBody2D
                     if limb.name == "LHand":
@@ -192,10 +195,6 @@ func _physics_process(delta: float) -> void:
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(counterstrength * base_impulse)
 
-    # var hold_energy_multiplier_den: int = 0
-    # for limb in [l_hand, r_hand, l_foot, r_foot]:
-    #     hold_energy_multiplier_den += int(limb.is_grabbing)
-    # var hold_energy_multiplier = 1.0 / hold_energy_multiplier_den
     var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
     for limb in [l_hand, r_hand, l_foot, r_foot]:
         limb.hold_energy_multiplier = hold_energy_multiplier

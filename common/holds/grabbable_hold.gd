@@ -10,7 +10,7 @@ func on_body_entered(body: RigidBody2D) -> void:
         body.can_grab = true
         body.hold_energy_cost = energy_cost
     if body is HoldStopper:
-        body.can_stop = true
+        body.can_grab = true
 
 
 func on_body_exited(body: RigidBody2D) -> void:
@@ -18,7 +18,7 @@ func on_body_exited(body: RigidBody2D) -> void:
         body.can_grab = false
         body.hold_energy_cost = 0.0
     if body is HoldStopper:
-        body.can_stop = false
+        body.can_grab = false
 
 
 func _ready() -> void:
