@@ -2,12 +2,17 @@ class_name HoldActionComponent
 extends RigidBody2D
 
 
+signal grabbed
+signal released
+
+
 const THRESHOLD: float = 1.0
 
 
 # Control variables
 var timer: Timer
 var can_move := true
+var can_grab := false
 var is_grabbing := false
 
 # Energy variables
@@ -77,4 +82,16 @@ func release() -> void:
     is_grabbing = false
     can_move = true
     set_deferred("freeze", false)
+    released.emit()
+
+
+func grab() -> void:
+    if is_grabbing:
+        return
+    print("Grabber is grabbing")
+    is_grabbing = true
+    can_move = false
+    set_deferred("freeze", true)
+    timer.start()
+    grabbed.emit()
 
