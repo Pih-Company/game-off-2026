@@ -92,12 +92,12 @@ func _on_released() -> void:
 
 
 func _ready() -> void:
-    l_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    r_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    # l_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
+    # r_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
     l_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
     r_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    l_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    # l_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    # r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
     l_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
     r_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
 
