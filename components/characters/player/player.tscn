@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cw0g8rgoo0xg2"]
 
 [ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_42y4n"]
-[ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/grabber.gd" id="2_42y4n"]
-[ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/stopper.gd" id="3_dc6tm"]
+[ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/hold_grabber.gd" id="2_42y4n"]
+[ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_dc6tm"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
 [ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_k8mmp"]
 
