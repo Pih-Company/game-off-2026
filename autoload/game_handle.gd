@@ -3,6 +3,12 @@ extends Node
 
 signal quitting
 
+@export var random_seed: int = 12345
+
+
+func _ready() -> void:
+    seed(random_seed)
+
 
 func _process(_delta: float) -> void:
     RenderingServer.global_shader_parameter_set("global_time_msec", Time.get_ticks_msec())
