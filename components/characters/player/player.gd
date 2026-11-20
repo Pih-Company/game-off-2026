@@ -18,7 +18,9 @@ extends Node2D
 @export var movement_energy_expenditure_multiplier := 1.0
 
 # Cheats
-@export var god_mode_enabled: bool = false
+@export var cheat_god_mode: bool = false
+@export var cheat_force_grounded: bool = false
+@export var cheat_force_grabbing: bool = false
 
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
@@ -117,12 +119,12 @@ func _process(_delta: float) -> void:
     r_foot_bar.change_value(r_foot.energy_proportion())
 
     # _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
-    _is_grabbing = _num_holding > 0
-    _is_grounded = _num_grounded > 0
+    _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
+    _is_grounded = (_num_grounded > 0) or cheat_force_grounded
 
 
 func _physics_process(delta: float) -> void:
-    if god_mode_enabled:
+    if cheat_god_mode:
         for limb in [l_hand, r_hand, l_foot, r_foot]:
             limb.update_energy(limb.max_energy)
 
