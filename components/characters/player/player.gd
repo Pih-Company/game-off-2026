@@ -92,23 +92,14 @@ func _on_released() -> void:
 
 
 func _ready() -> void:
-    # l_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    # r_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    l_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    r_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    # l_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    # r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    l_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    r_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    for detector in [l_foot_ground_detector, r_foot_ground_detector]:
+        detector.body_entered.connect(_on_ground_detector_enter)
+        detector.body_exited.connect(_on_ground_detector_exit)
 
-    l_hand.grabbed.connect(_on_grabbed)
-    r_hand.grabbed.connect(_on_grabbed)
-    l_foot.grabbed.connect(_on_grabbed)
-    r_foot.grabbed.connect(_on_grabbed)
-    l_hand.released.connect(_on_released)
-    r_hand.released.connect(_on_released)
-    l_foot.released.connect(_on_released)
-    r_foot.released.connect(_on_released)
+    for limb in [l_hand, r_hand, l_foot, r_foot]:
+        limb.grabbed.connect(_on_grabbed)
+        limb.released.connect(_on_released)
+
 
 
 func _process(_delta: float) -> void:
