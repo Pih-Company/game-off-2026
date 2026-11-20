@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://ohbld8xxq5jv"]
+
+[ext_resource type="Script" uid="uid://5vvgkrafspyo" path="res://common/ui/debug_player_info/debug_player_info.gd" id="1_v1neb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kucch"]
+bg_color = Color(0, 0, 0, 0.54901963)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 0.627451)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="DebugPlayerInfo" type="CanvasLayer" unique_id=1226243007]
+script = ExtResource("1_v1neb")
+
+[node name="MarginContainer" type="PanelContainer" parent="." unique_id=40011953]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kucch")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2133564112]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=647007044]
+layout_mode = 2
+text = "Debug player information"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1255664224]
+layout_mode = 2
+
+[node name="IsGrabbing" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=720652102]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/IsGrabbing" unique_id=1661140445]
+layout_mode = 2
+text = "is_grabbing"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/IsGrabbing" unique_id=1129411534]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="IsGrounded" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=625434970]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/IsGrounded" unique_id=213124980]
+layout_mode = 2
+text = "is_grounded"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/IsGrounded" unique_id=812259465]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="NumHolding" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2073753905]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/NumHolding" unique_id=328220923]
+layout_mode = 2
+text = "num_holding"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/NumHolding" unique_id=976249874]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="NumGrounded" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2022562382]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/NumGrounded" unique_id=354054591]
+layout_mode = 2
+text = "num_grounded"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/NumGrounded" unique_id=947263045]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="LHandEnergy" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1885516101]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/LHandEnergy" unique_id=124038525]
+layout_mode = 2
+text = "l_hand_energy"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/LHandEnergy" unique_id=1054267312]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="RHandEnergy" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=858653210]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/RHandEnergy" unique_id=1986373413]
+layout_mode = 2
+text = "r_hand_energy"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/RHandEnergy" unique_id=312870894]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="LFootEnergy" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1940362979]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/LFootEnergy" unique_id=1906161772]
+layout_mode = 2
+text = "l_foot_energy"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/LFootEnergy" unique_id=1672342353]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="RFootEnergy" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2001801228]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/RFootEnergy" unique_id=1477956950]
+layout_mode = 2
+text = "r_foot_energy"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/RFootEnergy" unique_id=874691493]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2

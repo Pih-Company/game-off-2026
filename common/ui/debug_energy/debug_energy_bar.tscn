@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://wetug86mucaj"]
+
+[ext_resource type="Script" uid="uid://bybfc5gh02kne" path="res://common/ui/debug_energy/debug_energy_bar.gd" id="1_5bcoq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5bcoq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow4aq"]
+resource_local_to_scene = true
+bg_color = Color(0.39215687, 0.39215687, 1, 0.5882353)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DebugEnergyBar" type="Control" unique_id=42454832]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_5bcoq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=327356744]
+custom_maximum_size = Vector2(10, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5bcoq")
+
+[node name="EnergyBar" type="ProgressBar" parent="PanelContainer" unique_id=1941550905]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_ow4aq")
+max_value = 1.0
+value = 0.5
+fill_mode = 3
+show_percentage = false

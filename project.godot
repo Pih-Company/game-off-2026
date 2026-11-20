@@ -66,6 +66,13 @@ player.block_hold={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Global"
+2d_physics/layer_2="Arms"
+2d_physics/layer_3="Legs"
+2d_physics/layer_4="Torso"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -73,3 +80,10 @@ player.block_hold={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+
+global_time_msec={
+"type": "float",
+"value": 0.0
+}

@@ -4,6 +4,10 @@ extends Node
 signal quitting
 
 
+func _process(_delta: float) -> void:
+    RenderingServer.global_shader_parameter_set("global_time_msec", Time.get_ticks_msec())
+
+
 func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed("ui.pause"):
         quit_game()
