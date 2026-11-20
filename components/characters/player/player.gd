@@ -17,6 +17,9 @@ extends Node2D
 @export var movement_efficiency := 0.1
 @export var movement_energy_expenditure_multiplier := 1.0
 
+# Cheats
+@export var god_mode_enabled: bool = false
+
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
 @onready var l_hand_bar: Control = $LHandEnergyBar
@@ -61,7 +64,6 @@ extends Node2D
 @onready var r_knee: PinJoint2D = %RKnee
 @onready var r_ankle: PinJoint2D = %RAnkle
 
-# var _drag := Vector2.ZERO
 var _is_grounded := false
 var _is_grabbing := false
 var _num_holding := 0
@@ -101,7 +103,6 @@ func _ready() -> void:
         limb.released.connect(_on_released)
 
 
-
 func _process(_delta: float) -> void:
     _mouse_target = get_global_mouse_position()
 
@@ -121,10 +122,13 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+    if god_mode_enabled:
+        for limb in [l_hand, r_hand, l_foot, r_foot]:
+            limb.update_energy(limb.max_energy)
+
     var arr_limbs: Array[RigidBody2D] = []
     var arr_strengths: Array[float] = []
     var arr_counterstrengths: Array[float] = []
-
 
     if Input.is_action_pressed("player.hand_left"):
         arr_limbs.append(l_hand)

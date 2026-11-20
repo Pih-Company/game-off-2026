@@ -12,6 +12,15 @@ extends CanvasLayer
 @onready var r_hand: Label = %RHandEnergy/Value
 @onready var l_foot: Label = %LFootEnergy/Value
 @onready var r_foot: Label = %RFootEnergy/Value
+@onready var god_mode: CheckButton = %GodModeToggle/Value
+
+
+func _on_god_mode_toggled(toggled_on: bool) -> void:
+    player.god_mode_enabled = toggled_on
+
+
+func _ready() -> void:
+    god_mode.toggled.connect(_on_god_mode_toggled)
 
 
 func _process(_delta: float) -> void:
