@@ -139,3 +139,19 @@ text = "r_foot_energy"
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=2112303814]
+layout_mode = 2
+
+[node name="GodModeToggle" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=763981816]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/GodModeToggle" unique_id=112641238]
+layout_mode = 2
+text = "Enable god mode"
+
+[node name="Value" type="CheckButton" parent="MarginContainer/VBoxContainer/GodModeToggle" unique_id=1649946100]
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
