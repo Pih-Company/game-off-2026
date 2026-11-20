@@ -13,14 +13,26 @@ extends CanvasLayer
 @onready var l_foot: Label = %LFootEnergy/Value
 @onready var r_foot: Label = %RFootEnergy/Value
 @onready var god_mode: CheckButton = %GodModeToggle/Value
+@onready var force_grounded: CheckButton = %ForceGroundedToggle/Value
+@onready var force_grabbing: CheckButton = %ForceGrabbingToggle/Value
 
 
 func _on_god_mode_toggled(toggled_on: bool) -> void:
-    player.god_mode_enabled = toggled_on
+    player.cheat_god_mode = toggled_on
+
+
+func _on_force_grounded_toggled(toggled_on: bool) -> void:
+    player.cheat_force_grounded = toggled_on
+
+
+func _on_force_grabbing_toggled(toggled_on: bool) -> void:
+    player.cheat_force_grabbing = toggled_on
 
 
 func _ready() -> void:
     god_mode.toggled.connect(_on_god_mode_toggled)
+    force_grounded.toggled.connect(_on_force_grounded_toggled)
+    force_grabbing.toggled.connect(_on_force_grabbing_toggled)
 
 
 func _process(_delta: float) -> void:
