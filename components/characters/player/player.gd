@@ -17,6 +17,11 @@ extends Node2D
 @export var movement_efficiency := 0.1
 @export var movement_energy_expenditure_multiplier := 1.0
 
+# Cheats
+@export var cheat_god_mode: bool = false
+@export var cheat_force_grounded: bool = false
+@export var cheat_force_grabbing: bool = false
+
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
 @onready var l_hand_bar: Control = $LHandEnergyBar
@@ -61,7 +66,6 @@ extends Node2D
 @onready var r_knee: PinJoint2D = %RKnee
 @onready var r_ankle: PinJoint2D = %RAnkle
 
-# var _drag := Vector2.ZERO
 var _is_grounded := false
 var _is_grabbing := false
 var _num_holding := 0
@@ -92,23 +96,13 @@ func _on_released() -> void:
 
 
 func _ready() -> void:
-    # l_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    # r_hand_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    l_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    r_foot_ground_detector.body_entered.connect(_on_ground_detector_enter)
-    # l_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    # r_hand_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    l_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
-    r_foot_ground_detector.body_exited.connect(_on_ground_detector_exit)
+    for detector in [l_foot_ground_detector, r_foot_ground_detector]:
+        detector.body_entered.connect(_on_ground_detector_enter)
+        detector.body_exited.connect(_on_ground_detector_exit)
 
-    l_hand.grabbed.connect(_on_grabbed)
-    r_hand.grabbed.connect(_on_grabbed)
-    l_foot.grabbed.connect(_on_grabbed)
-    r_foot.grabbed.connect(_on_grabbed)
-    l_hand.released.connect(_on_released)
-    r_hand.released.connect(_on_released)
-    l_foot.released.connect(_on_released)
-    r_foot.released.connect(_on_released)
+    for limb in [l_hand, r_hand, l_foot, r_foot]:
+        limb.grabbed.connect(_on_grabbed)
+        limb.released.connect(_on_released)
 
 
 func _process(_delta: float) -> void:
@@ -125,15 +119,18 @@ func _process(_delta: float) -> void:
     r_foot_bar.change_value(r_foot.energy_proportion())
 
     # _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
-    _is_grabbing = _num_holding > 0
-    _is_grounded = _num_grounded > 0
+    _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
+    _is_grounded = (_num_grounded > 0) or cheat_force_grounded
 
 
 func _physics_process(delta: float) -> void:
+    if cheat_god_mode:
+        for limb in [l_hand, r_hand, l_foot, r_foot]:
+            limb.update_energy(limb.max_energy)
+
     var arr_limbs: Array[RigidBody2D] = []
     var arr_strengths: Array[float] = []
     var arr_counterstrengths: Array[float] = []
-
 
     if Input.is_action_pressed("player.hand_left"):
         arr_limbs.append(l_hand)
