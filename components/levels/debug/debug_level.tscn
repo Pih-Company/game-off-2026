@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/player.tscn" id="4_i4m7s"]
 [ext_resource type="Texture2D" uid="uid://7k0hq47hfj1f" path="res://resources/debug/perkin.jpg" id="4_obh20"]
 [ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="5_1131p"]
+[ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="6_6nfb1"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_x0lae"]
 size = Vector2(1000, 100)
@@ -166,6 +167,13 @@ metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold13" index="0" unique_id=670351696]
 shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="VineRoot" type="Node2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="15" unique_id=2038119387]
+position = Vector2(148, -429)
+script = ExtResource("6_6nfb1")
+segment_length_px = 20.0
+num_segments = 10
+metadata/_custom_type_script = "uid://b8f4c147xm1y5"
 
 [node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
 position = Vector2(-3, -162)
