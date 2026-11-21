@@ -337,91 +337,78 @@ position = Vector2(0, -36)
 node_a = NodePath("../../Limbs/Torso")
 node_b = NodePath("../../Limbs/Head")
 disable_collision = false
-softness = 0.01
 
 [node name="LShoulder" type="PinJoint2D" parent="Joints" unique_id=855109603]
 unique_name_in_owner = true
 position = Vector2(-26, -26)
 node_a = NodePath("../../Limbs/Torso")
 node_b = NodePath("../../Limbs/LUpperArm")
-softness = 0.01
 
 [node name="LElbow" type="PinJoint2D" parent="Joints" unique_id=133854069]
 unique_name_in_owner = true
 position = Vector2(-38, 27)
 node_a = NodePath("../../Limbs/LUpperArm")
 node_b = NodePath("../../Limbs/LLowerArm")
-softness = 0.01
 
 [node name="LWrist" type="PinJoint2D" parent="Joints" unique_id=1229356571]
 unique_name_in_owner = true
 position = Vector2(-39, 87)
 node_a = NodePath("../../Limbs/LLowerArm")
 node_b = NodePath("../../Limbs/LHand")
-softness = 0.01
 
 [node name="LHip" type="PinJoint2D" parent="Joints" unique_id=963325252]
 unique_name_in_owner = true
 position = Vector2(-15, 28)
 node_a = NodePath("../../Limbs/Torso")
 node_b = NodePath("../../Limbs/LUpperLeg")
-softness = 0.01
 
 [node name="LKnee" type="PinJoint2D" parent="Joints" unique_id=1885563232]
 unique_name_in_owner = true
 position = Vector2(-15, 72)
 node_a = NodePath("../../Limbs/LUpperLeg")
 node_b = NodePath("../../Limbs/LLowerLeg")
-softness = 0.01
 
 [node name="LAnkle" type="PinJoint2D" parent="Joints" unique_id=929842268]
 unique_name_in_owner = true
 position = Vector2(-15, 119)
 node_a = NodePath("../../Limbs/LLowerLeg")
 node_b = NodePath("../../Limbs/LFoot")
-softness = 0.01
 
 [node name="RShoulder" type="PinJoint2D" parent="Joints" unique_id=1149465008]
 unique_name_in_owner = true
 position = Vector2(29, -26)
 node_a = NodePath("../../Limbs/Torso")
 node_b = NodePath("../../Limbs/RUpperArm")
-softness = 0.01
 
 [node name="RElbow" type="PinJoint2D" parent="Joints" unique_id=458123447]
 unique_name_in_owner = true
 position = Vector2(38, 27)
 node_a = NodePath("../../Limbs/RUpperArm")
 node_b = NodePath("../../Limbs/RLowerArm")
-softness = 0.01
 
 [node name="RWrist" type="PinJoint2D" parent="Joints" unique_id=2086333967]
 unique_name_in_owner = true
 position = Vector2(39, 87)
 node_a = NodePath("../../Limbs/RLowerArm")
 node_b = NodePath("../../Limbs/RHand")
-softness = 0.01
 
 [node name="RHip" type="PinJoint2D" parent="Joints" unique_id=1793681970]
 unique_name_in_owner = true
 position = Vector2(15, 28)
 node_a = NodePath("../../Limbs/Torso")
 node_b = NodePath("../../Limbs/RUpperLeg")
-softness = 0.01
 
 [node name="RKnee" type="PinJoint2D" parent="Joints" unique_id=1331763765]
 unique_name_in_owner = true
 position = Vector2(15, 72)
 node_a = NodePath("../../Limbs/RUpperLeg")
 node_b = NodePath("../../Limbs/RLowerLeg")
-softness = 0.01
 
 [node name="RAnkle" type="PinJoint2D" parent="Joints" unique_id=1730337474]
 unique_name_in_owner = true
 position = Vector2(15, 119)
 node_a = NodePath("../../Limbs/RLowerLeg")
 node_b = NodePath("../../Limbs/RFoot")
-softness = 0.01
 
 [node name="LHandEnergyBar" parent="." unique_id=533220833 instance=ExtResource("3_kkjo8")]
 offset_left = -64.0
