@@ -21,6 +21,7 @@ extends Node2D
 @export var cheat_god_mode: bool = false
 @export var cheat_force_grounded: bool = false
 @export var cheat_force_grabbing: bool = false
+@export var disable_inputs: bool = false
 
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
@@ -132,22 +133,22 @@ func _physics_process(delta: float) -> void:
     var arr_strengths: Array[float] = []
     var arr_counterstrengths: Array[float] = []
 
-    if Input.is_action_pressed("player.hand_left"):
+    if Input.is_action_pressed("player.hand_left") and not disable_inputs:
         arr_limbs.append(l_hand)
         arr_strengths.append(l_hand_strength)
         arr_counterstrengths.append(l_hand_counterstrength)
 
-    if Input.is_action_pressed("player.hand_right"):
+    if Input.is_action_pressed("player.hand_right") and not disable_inputs:
         arr_limbs.append(r_hand)
         arr_strengths.append(r_hand_strength)
         arr_counterstrengths.append(r_hand_counterstrength)
 
-    if Input.is_action_pressed("player.foot_left"):
+    if Input.is_action_pressed("player.foot_left") and not disable_inputs:
         arr_limbs.append(l_foot)
         arr_strengths.append(l_foot_strength)
         arr_counterstrengths.append(l_foot_counterstrength)
 
-    if Input.is_action_pressed("player.foot_right"):
+    if Input.is_action_pressed("player.foot_right") and not disable_inputs:
         arr_limbs.append(r_foot)
         arr_strengths.append(r_foot_strength)
         arr_counterstrengths.append(r_foot_counterstrength)
