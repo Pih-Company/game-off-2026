@@ -187,6 +187,8 @@ mesh = SubResource("SphereMesh_x0lae")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand/GroundDetector" unique_id=471916781]
 shape = SubResource("CircleShape2D_hn4f5")
 
+[node name="PinJoint2D" type="PinJoint2D" parent="Limbs/LHand" unique_id=1294044506]
+
 [node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
 unique_name_in_owner = true
 position = Vector2(-15, 52)
