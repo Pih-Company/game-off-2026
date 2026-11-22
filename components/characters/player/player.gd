@@ -33,6 +33,8 @@ extends Node2D
 @onready var limbs := $Limbs
 @onready var joints := $Joints
 
+@onready var camera := %Camera
+
 @onready var head: RigidBody2D = %Head
 @onready var torso: RigidBody2D = %Torso
 @onready var l_upper_arm: RigidBody2D = %LUpperArm
@@ -122,6 +124,9 @@ func _process(_delta: float) -> void:
     # _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
     _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
     _is_grounded = (_num_grounded > 0) or cheat_force_grounded
+
+    if disable_inputs:
+        camera.enabled = false
 
 
 func _physics_process(delta: float) -> void:
