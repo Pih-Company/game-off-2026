@@ -147,6 +147,7 @@ continuous_cd = 2
 shape = SubResource("RectangleShape2D_5jxfx")
 
 [node name="Camera" type="Camera2D" parent="Limbs/Torso" unique_id=1650704516]
+unique_name_in_owner = true
 offset = Vector2(0, -50)
 zoom = Vector2(2, 2)
 
