@@ -177,9 +177,11 @@ segment_length_px = 20.0
 num_segments = 10
 
 [node name="Mother" parent="." index="1" unique_id=153948976 instance=ExtResource("6_wtett")]
+unique_name_in_owner = true
 position = Vector2(-3, -162)
 
 [node name="Child" parent="." index="2" unique_id=688848870 instance=ExtResource("8_6sjyu")]
+unique_name_in_owner = true
 position = Vector2(150, -56)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." index="3" unique_id=1039277127]
