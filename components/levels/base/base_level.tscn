@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://bn6r7gfo5vqn8"]
 
+[ext_resource type="Script" uid="uid://bk5a68y041j2e" path="res://components/levels/base/character_swapper.gd" id="1_hwod5"]
+
 [node name="BaseLevel" type="Node2D" unique_id=244018596]
 
 [node name="Scenery" type="Node2D" parent="." unique_id=1854042219]
+
+[node name="CharacterSwapper" type="Node" parent="." unique_id=2015174065]
+script = ExtResource("1_hwod5")
