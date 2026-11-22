@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://fyd8tpafex70" path="res://common/holds/wall_area.gd" id="3_6sjyu"]
 [ext_resource type="Texture2D" uid="uid://7k0hq47hfj1f" path="res://resources/debug/perkin.jpg" id="4_66gsy"]
 [ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="5_e51em"]
-[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/player.tscn" id="6_wtett"]
+[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/mother.tscn" id="6_wtett"]
 [ext_resource type="TileSet" uid="uid://3wr415bsspka" path="res://resources/tilesets/main_tileset.tres" id="7_tileset"]
+[ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="8_6sjyu"]
 [ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="8_vine"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_x0lae"]
@@ -175,13 +176,16 @@ script = ExtResource("8_vine")
 segment_length_px = 20.0
 num_segments = 10
 
-[node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("6_wtett")]
+[node name="Mother" parent="." index="1" unique_id=153948976 instance=ExtResource("6_wtett")]
 position = Vector2(-3, -162)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." index="2" unique_id=1039277127]
+[node name="Child" parent="." index="2" unique_id=688848870 instance=ExtResource("8_6sjyu")]
+position = Vector2(150, -56)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." index="3" unique_id=1039277127]
 tile_set = ExtResource("7_tileset")
 
-[node name="Holds" type="TileMapLayer" parent="." index="3" unique_id=1844390254]
+[node name="Holds" type="TileMapLayer" parent="." index="4" unique_id=1844390254]
 scale = Vector2(0.4, 0.4)
 tile_map_data = PackedByteArray("AAACAP3/AAAPAAEAAAABAPv/AAAPAAEAAAADAPr/AAAPAAEAAAABAPr/AAAPAAEAAAACAPn/AAAPAAEAAAAAAPj/AAAPAAEAAAABAPf/AAAPAAEAAAABAPb/AAAPAAEAAAAAAPT/AAAPAAEAAAD///P/AAAPAAEAAAD+//P/AAAPAAEAAAA=")
 tile_set = ExtResource("7_tileset")

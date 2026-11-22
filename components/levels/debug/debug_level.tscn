@@ -3,11 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://bn6r7gfo5vqn8" path="res://components/levels/base/base_level.tscn" id="1_ww3b0"]
 [ext_resource type="Script" uid="uid://dcbpo2i8bjf3n" path="res://components/levels/debug/debug_level.gd" id="2_gq5ul"]
 [ext_resource type="Script" uid="uid://fyd8tpafex70" path="res://common/holds/wall_area.gd" id="3_7krry"]
-[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/player.tscn" id="4_i4m7s"]
+[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/mother.tscn" id="4_i4m7s"]
 [ext_resource type="Texture2D" uid="uid://7k0hq47hfj1f" path="res://resources/debug/perkin.jpg" id="4_obh20"]
 [ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="5_1131p"]
 [ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="6_6nfb1"]
 [ext_resource type="Texture2D" uid="uid://bt2r32sbqseo6" path="res://resources/tilesets/tilesheet_complete_2X.png" id="7_6nfb1"]
+[ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="8_q6oob"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_x0lae"]
 size = Vector2(1000, 100)
@@ -461,9 +462,13 @@ segment_length_px = 20.0
 num_segments = 10
 metadata/_custom_type_script = "uid://b8f4c147xm1y5"
 
-[node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
+[node name="Mother" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
 position = Vector2(-3, -162)
+disable_inputs = true
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." index="2" unique_id=1039277127]
+[node name="Child" parent="." index="2" unique_id=1848446774 instance=ExtResource("8_q6oob")]
+position = Vector2(291, -152)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." index="3" unique_id=1039277127]
 tile_map_data = PackedByteArray(0, 0, 1, 0, 254, 255, 0, 0, 14, 0, 1, 0, 0, 0)
 tile_set = SubResource("TileSet_6ac88")
