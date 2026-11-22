@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://crpe6chc0g6gs" path="res://components/levels/visual_test/debug_level.gd" id="2_civ8b"]
 [ext_resource type="Script" uid="uid://fyd8tpafex70" path="res://common/holds/wall_area.gd" id="3_6sjyu"]
 [ext_resource type="Texture2D" uid="uid://7k0hq47hfj1f" path="res://resources/debug/perkin.jpg" id="4_66gsy"]
-[ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="5_e51em"]
 [ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/player.tscn" id="6_wtett"]
 [ext_resource type="TileSet" uid="uid://3wr415bsspka" path="res://resources/tilesets/main_tileset.tres" id="7_tileset"]
 [ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="8_vine"]
@@ -22,8 +21,6 @@ size = Vector2(500, 1000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4m7s"]
 size = Vector2(500, 1000)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_qcb0d"]
 
 [node name="DebugLevel" unique_id=1178989027 instance=ExtResource("1_72yiw")]
 script = ExtResource("2_civ8b")
@@ -52,137 +49,26 @@ texture = ExtResource("4_66gsy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/WallArea" index="1" unique_id=1041655296]
 shape = SubResource("RectangleShape2D_i4m7s")
 
-[node name="GrabbableHold" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="2" unique_id=348216411]
-position = Vector2(-139, -121)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold" index="0" unique_id=354493168]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold2" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="3" unique_id=1507202797]
-position = Vector2(-77, -207)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold2" index="0" unique_id=1993476748]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold3" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="4" unique_id=1104129503]
-position = Vector2(-155, -257)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold3" index="0" unique_id=1429580395]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold4" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="5" unique_id=664558949]
-position = Vector2(-91, -300)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold4" index="0" unique_id=1945940654]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold5" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="6" unique_id=1611890519]
-position = Vector2(-125, -357)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold5" index="0" unique_id=1159956675]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold6" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="7" unique_id=33918717]
-position = Vector2(-45, -371)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold6" index="0" unique_id=195894609]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold7" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="8" unique_id=1448775100]
-position = Vector2(-70, -414)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold7" index="0" unique_id=1501648623]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold8" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="9" unique_id=407620903]
-position = Vector2(-90, -460)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold8" index="0" unique_id=315025753]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold9" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="10" unique_id=1448760150]
-position = Vector2(-94, -487)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold9" index="0" unique_id=466352425]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold10" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="11" unique_id=1890021784]
-position = Vector2(-19, -606)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold10" index="0" unique_id=2095230236]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold11" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="12" unique_id=441740773]
-position = Vector2(29, -617)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold11" index="0" unique_id=356795680]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold12" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="13" unique_id=1267451979]
-position = Vector2(61, -664)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold12" index="0" unique_id=1277895710]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="GrabbableHold13" type="Area2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="14" unique_id=1153205019]
-position = Vector2(82, -662)
-collision_mask = 15
-script = ExtResource("5_e51em")
-metadata/_custom_type_script = "uid://chb3jajoiocwf"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scenery/GrabbableHold13" index="0" unique_id=670351696]
-shape = SubResource("CircleShape2D_qcb0d")
-
-[node name="VineRoot" type="Node2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="15" unique_id=590057053]
+[node name="VineRoot" type="Node2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="2" unique_id=590057053]
 position = Vector2(-220, -450)
 script = ExtResource("8_vine")
 segment_length_px = 20.0
 num_segments = 10
 
 [node name="Player" parent="." index="1" unique_id=153948976 instance=ExtResource("6_wtett")]
-position = Vector2(-3, -162)
+z_index = 1
+position = Vector2(-30, -156)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." index="2" unique_id=1039277127]
+position = Vector2(166, 77)
 tile_set = ExtResource("7_tileset")
+rendering_quadrant_size = 88
 
 [node name="Holds" type="TileMapLayer" parent="." index="3" unique_id=1844390254]
 scale = Vector2(0.4, 0.4)
-tile_map_data = PackedByteArray("AAACAP3/AAAPAAEAAAABAPv/AAAPAAEAAAADAPr/AAAPAAEAAAABAPr/AAAPAAEAAAACAPn/AAAPAAEAAAAAAPj/AAAPAAEAAAABAPf/AAAPAAEAAAABAPb/AAAPAAEAAAAAAPT/AAAPAAEAAAD///P/AAAPAAEAAAD+//P/AAAPAAEAAAA=")
+tile_map_data = PackedByteArray("AAADAPr/AAAPAAEAAAABAPr/AAAPAAEAAAACAPn/AAAPAAEAAAAAAPj/AAAPAAEAAAABAPf/AAAPAAEAAAABAPb/AAAPAAEAAAAAAPT/AAAPAAEAAAD///P/AAAPAAEAAAD+//P/AAAPAAEAAAD+//7/AAAPAAIAAAD9//3/AAAPAAIAAAD8//z/AAAPAAIAAAD9//v/AAAPAAIAAAD+//r/AAAPAAIAAAAAAP7/AAAPAAAAAAABAP3/AAAPAAAAAAABAPv/AAAPAAAAAAA=")
 tile_set = ExtResource("7_tileset")
 physics_quadrant_size = 1
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." index="4" unique_id=1053569820]
+position = Vector2(166, 77)
