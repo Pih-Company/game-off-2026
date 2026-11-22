@@ -107,6 +107,8 @@ func _ready() -> void:
         limb.grabbed.connect(_on_grabbed)
         limb.released.connect(_on_released)
 
+    _check_camera()
+
 
 func _process(_delta: float) -> void:
     _mouse_target = get_global_mouse_position()
@@ -125,8 +127,9 @@ func _process(_delta: float) -> void:
     _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
     _is_grounded = (_num_grounded > 0) or cheat_force_grounded
 
-    if disable_inputs:
-        camera.enabled = false
+
+func _check_camera() -> void:
+    camera.enabled = not disable_inputs
 
 
 func _physics_process(delta: float) -> void:
