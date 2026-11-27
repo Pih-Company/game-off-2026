@@ -123,7 +123,6 @@ func _process(_delta: float) -> void:
     l_foot_bar.change_value(l_foot.energy_proportion())
     r_foot_bar.change_value(r_foot.energy_proportion())
 
-    # _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
     _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
     _is_grounded = (_num_grounded > 0) or cheat_force_grounded
 
@@ -185,6 +184,10 @@ func _physics_process(delta: float) -> void:
 
             if limb.can_move:
                 limb.apply_central_impulse(strength * base_impulse)
+                if not _is_grabbing:
+                    torso.apply_central_impulse(-strength * base_impulse)
+                # if _is_grounded:
+                #     torso.apply_central_impulse(-strength * base_impulse)
 
             if limb.is_grabbing:
                 if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
@@ -200,6 +203,8 @@ func _physics_process(delta: float) -> void:
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(counterstrength * base_impulse)
+                    if _is_grounded:
+                        torso.apply_central_impulse(-counterstrength * base_impulse)
 
     var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
     for limb in [l_hand, r_hand, l_foot, r_foot]:
