@@ -465,19 +465,10 @@ metadata/_custom_type_script = "uid://b8f4c147xm1y5"
 [node name="Mother" parent="." index="1" unique_id=153948976 instance=ExtResource("4_i4m7s")]
 unique_name_in_owner = true
 position = Vector2(-3, -162)
-disable_inputs = true
 
 [node name="Child" parent="." index="2" unique_id=1848446774 instance=ExtResource("8_q6oob")]
 unique_name_in_owner = true
 position = Vector2(291, -152)
-l_hand_strength = 1.0
-l_foot_strength = 1.0
-r_hand_strength = 1.0
-r_foot_strength = 1.0
-l_hand_counterstrength = 1.0
-l_foot_counterstrength = 1.0
-r_hand_counterstrength = 1.0
-r_foot_counterstrength = 1.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." index="3" unique_id=1039277127]
 tile_map_data = PackedByteArray(0, 0, 1, 0, 254, 255, 0, 0, 14, 0, 1, 0, 0, 0)
