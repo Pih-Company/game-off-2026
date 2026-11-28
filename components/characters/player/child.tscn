@@ -127,6 +127,7 @@ l_hand_counterstrength = 1.0
 l_foot_counterstrength = 1.0
 r_hand_counterstrength = 1.0
 r_foot_counterstrength = 1.0
+disable_inputs = true
 
 [node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
 
