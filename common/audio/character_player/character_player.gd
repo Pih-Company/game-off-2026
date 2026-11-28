@@ -13,7 +13,10 @@ var acc_audios: Array[AudioStream] = [
 ]
 
 var debug_audios: Array[AudioStream] = [
-    preload("uid://bav5l4qhtesev")
+    preload("res://resources/debug/debug_audio_1.wav"),
+    preload("res://resources/debug/debug_audio_2.wav"),
+    preload("res://resources/debug/debug_audio_3.wav"),
+    preload("res://resources/debug/debug_audio_4.wav"),
 ]
 
 
