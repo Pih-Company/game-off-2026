@@ -17,6 +17,12 @@ extends Node2D
 @export var movement_efficiency := 0.1
 @export var movement_energy_expenditure_multiplier := 1.0
 
+# Sound playing
+# @export var min_idle_sound_period: float = 10.0
+# @export var max_idle_sound_period: float = 60.0
+@export var min_idle_sound_period: float = 1.0
+@export var max_idle_sound_period: float = 6.0
+
 # Cheats
 @export var cheat_god_mode: bool = false
 @export var cheat_force_grounded: bool = false
@@ -34,6 +40,7 @@ extends Node2D
 @onready var joints := $Joints
 
 @onready var camera := %Camera
+@onready var audio_player := %CharacterPlayer
 
 @onready var head: RigidBody2D = %Head
 @onready var torso: RigidBody2D = %Torso
@@ -68,6 +75,9 @@ extends Node2D
 @onready var r_hip: PinJoint2D = %RHip
 @onready var r_knee: PinJoint2D = %RKnee
 @onready var r_ankle: PinJoint2D = %RAnkle
+
+# Sound
+var delta_last_idle_played := 0.0
 
 var _is_grounded := false
 var _is_grabbing := false
@@ -108,6 +118,13 @@ func _ready() -> void:
         limb.released.connect(_on_released)
 
     _check_camera()
+
+
+func _input(event: InputEvent) -> void:
+    if disable_inputs:
+        return
+    if event.is_action_pressed("debug.play_debug_audio"):
+        audio_player.play_debug()
 
 
 func _process(_delta: float) -> void:
