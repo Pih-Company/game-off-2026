@@ -75,53 +75,53 @@ var _num_holding := 0
 var _num_grounded := 0
 var _mouse_target := Vector2.ZERO
 var _prev_error := {
-    "LHand": Vector2.ZERO,
-    "RHand": Vector2.ZERO,
-    "LFoot": Vector2.ZERO,
-    "RFoot": Vector2.ZERO,
+	"LHand": Vector2.ZERO,
+	"RHand": Vector2.ZERO,
+	"LFoot": Vector2.ZERO,
+	"RFoot": Vector2.ZERO,
 }
 
 
 func _on_ground_detector_enter(_body: Node2D) -> void:
-    _num_grounded += 1
+	_num_grounded += 1
 
 
 func _on_ground_detector_exit(_body: Node2D) -> void:
-    _num_grounded -= 1
+	_num_grounded -= 1
 
 
 func _on_grabbed() -> void:
-    _num_holding += 1
+	_num_holding += 1
 
 
 func _on_released() -> void:
-    _num_holding -= 1
+	_num_holding -= 1
 
 
 func _ready() -> void:
-    for detector in [l_foot_ground_detector, r_foot_ground_detector]:
-        detector.body_entered.connect(_on_ground_detector_enter)
-        detector.body_exited.connect(_on_ground_detector_exit)
+	for detector in [l_foot_ground_detector, r_foot_ground_detector]:
+		detector.body_entered.connect(_on_ground_detector_enter)
+		detector.body_exited.connect(_on_ground_detector_exit)
 
-    for limb in [l_hand, r_hand, l_foot, r_foot]:
-        limb.grabbed.connect(_on_grabbed)
-        limb.released.connect(_on_released)
+	for limb in [l_hand, r_hand, l_foot, r_foot]:
+		limb.grabbed.connect(_on_grabbed)
+		limb.released.connect(_on_released)
 
     _check_camera()
 
 
 func _process(_delta: float) -> void:
-    _mouse_target = get_global_mouse_position()
+	_mouse_target = get_global_mouse_position()
 
-    l_hand_bar.position = l_hand.position - energy_bar_offset
-    r_hand_bar.position = r_hand.position + energy_bar_offset
-    l_foot_bar.position = l_foot.position - energy_bar_offset
-    r_foot_bar.position = r_foot.position + energy_bar_offset
+	l_hand_bar.position = l_hand.position - energy_bar_offset
+	r_hand_bar.position = r_hand.position + energy_bar_offset
+	l_foot_bar.position = l_foot.position - energy_bar_offset
+	r_foot_bar.position = r_foot.position + energy_bar_offset
 
-    l_hand_bar.change_value(l_hand.energy_proportion())
-    r_hand_bar.change_value(r_hand.energy_proportion())
-    l_foot_bar.change_value(l_foot.energy_proportion())
-    r_foot_bar.change_value(r_foot.energy_proportion())
+	l_hand_bar.change_value(l_hand.energy_proportion())
+	r_hand_bar.change_value(r_hand.energy_proportion())
+	l_foot_bar.change_value(l_foot.energy_proportion())
+	r_foot_bar.change_value(r_foot.energy_proportion())
 
     _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
     _is_grounded = (_num_grounded > 0) or cheat_force_grounded
@@ -155,7 +155,7 @@ func _physics_process(delta: float) -> void:
         arr_strengths.append(l_foot_strength)
         arr_counterstrengths.append(l_foot_counterstrength)
 
-    if Input.is_action_pressed("player.foot_right") and not disable_inputs:
+    if Input.is_action_pressed("indent_style = spaceplayer.foot_right") and not disable_inputs:
         arr_limbs.append(r_foot)
         arr_strengths.append(r_foot_strength)
         arr_counterstrengths.append(r_foot_counterstrength)
