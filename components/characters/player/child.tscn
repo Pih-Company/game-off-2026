@@ -119,6 +119,14 @@ height = 6.4
 
 [node name="Child" type="Node2D" unique_id=153948976]
 script = ExtResource("1_wf7k6")
+l_hand_strength = 1.0
+l_foot_strength = 1.0
+r_hand_strength = 1.0
+r_foot_strength = 1.0
+l_hand_counterstrength = 1.0
+l_foot_counterstrength = 1.0
+r_hand_counterstrength = 1.0
+r_foot_counterstrength = 1.0
 
 [node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
 
