@@ -311,7 +311,7 @@ custom_data_layer_3/name = "wall"
 custom_data_layer_3/type = 1
 sources/0 = SubResource("TileSetAtlasSource_cr206")
 
-[node name="DebugLevel" unique_id=1178989027 instance=ExtResource("1_ww3b0")]
+[node name="DebugLevel2" unique_id=1178989027 instance=ExtResource("1_ww3b0")]
 script = ExtResource("2_gq5ul")
 
 [node name="Ground" type="StaticBody2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="0" unique_id=444940100]
@@ -470,6 +470,14 @@ disable_inputs = true
 [node name="Child" parent="." index="2" unique_id=1848446774 instance=ExtResource("8_q6oob")]
 unique_name_in_owner = true
 position = Vector2(291, -152)
+l_hand_strength = 1.0
+l_foot_strength = 1.0
+r_hand_strength = 1.0
+r_foot_strength = 1.0
+l_hand_counterstrength = 1.0
+l_foot_counterstrength = 1.0
+r_hand_counterstrength = 1.0
+r_foot_counterstrength = 1.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." index="3" unique_id=1039277127]
 tile_map_data = PackedByteArray(0, 0, 1, 0, 254, 255, 0, 0, 14, 0, 1, 0, 0, 0)
