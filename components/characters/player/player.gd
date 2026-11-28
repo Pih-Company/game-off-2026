@@ -21,6 +21,7 @@ extends Node2D
 @export var cheat_god_mode: bool = false
 @export var cheat_force_grounded: bool = false
 @export var cheat_force_grabbing: bool = false
+@export var disable_inputs: bool = false
 
 # UI elements
 @export var energy_bar_offset: Vector2 = Vector2(30, 20)
@@ -31,6 +32,8 @@ extends Node2D
 
 @onready var limbs := $Limbs
 @onready var joints := $Joints
+
+@onready var camera := %Camera
 
 @onready var head: RigidBody2D = %Head
 @onready var torso: RigidBody2D = %Torso
@@ -104,6 +107,8 @@ func _ready() -> void:
 		limb.grabbed.connect(_on_grabbed)
 		limb.released.connect(_on_released)
 
+    _check_camera()
+
 
 func _process(_delta: float) -> void:
 	_mouse_target = get_global_mouse_position()
@@ -118,80 +123,89 @@ func _process(_delta: float) -> void:
 	l_foot_bar.change_value(l_foot.energy_proportion())
 	r_foot_bar.change_value(r_foot.energy_proportion())
 
-	# _is_grabbing = [l_hand, r_hand, l_foot, r_foot].any(func (x): return x.is_grabbing)
-	_is_grabbing = (_num_holding > 0) or cheat_force_grabbing
-	_is_grounded = (_num_grounded > 0) or cheat_force_grounded
+    _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
+    _is_grounded = (_num_grounded > 0) or cheat_force_grounded
+
+
+func _check_camera() -> void:
+    camera.enabled = not disable_inputs
 
 
 func _physics_process(delta: float) -> void:
-	if cheat_god_mode:
-		for limb in [l_hand, r_hand, l_foot, r_foot]:
-			limb.update_energy(limb.max_energy)
+    if cheat_god_mode:
+        for limb in [l_hand, r_hand, l_foot, r_foot]:
+            limb.update_energy(limb.max_energy)
 
-	var arr_limbs: Array[RigidBody2D] = []
-	var arr_strengths: Array[float] = []
-	var arr_counterstrengths: Array[float] = []
+    var arr_limbs: Array[RigidBody2D] = []
+    var arr_strengths: Array[float] = []
+    var arr_counterstrengths: Array[float] = []
 
-	if Input.is_action_pressed("player.hand_left"):
-		arr_limbs.append(l_hand)
-		arr_strengths.append(l_hand_strength)
-		arr_counterstrengths.append(l_hand_counterstrength)
+    if Input.is_action_pressed("player.hand_left") and not disable_inputs:
+        arr_limbs.append(l_hand)
+        arr_strengths.append(l_hand_strength)
+        arr_counterstrengths.append(l_hand_counterstrength)
 
-	if Input.is_action_pressed("player.hand_right"):
-		arr_limbs.append(r_hand)
-		arr_strengths.append(r_hand_strength)
-		arr_counterstrengths.append(r_hand_counterstrength)
+    if Input.is_action_pressed("player.hand_right") and not disable_inputs:
+        arr_limbs.append(r_hand)
+        arr_strengths.append(r_hand_strength)
+        arr_counterstrengths.append(r_hand_counterstrength)
 
-	if Input.is_action_pressed("player.foot_left"):
-		arr_limbs.append(l_foot)
-		arr_strengths.append(l_foot_strength)
-		arr_counterstrengths.append(l_foot_counterstrength)
+    if Input.is_action_pressed("player.foot_left") and not disable_inputs:
+        arr_limbs.append(l_foot)
+        arr_strengths.append(l_foot_strength)
+        arr_counterstrengths.append(l_foot_counterstrength)
 
-	if Input.is_action_pressed("player.foot_right"):
-		arr_limbs.append(r_foot)
-		arr_strengths.append(r_foot_strength)
-		arr_counterstrengths.append(r_foot_counterstrength)
+    if Input.is_action_pressed("indent_style = spaceplayer.foot_right") and not disable_inputs:
+        arr_limbs.append(r_foot)
+        arr_strengths.append(r_foot_strength)
+        arr_counterstrengths.append(r_foot_counterstrength)
 
-	var _strength_divider = 4.0
-	if _is_grounded:
-		_strength_divider = 1.0
-	elif _is_grabbing:
-		_strength_divider = 2.0
+    var _strength_divider = 4.0
+    if _is_grounded:
+        _strength_divider = 1.0
+    elif _is_grabbing:
+        _strength_divider = 2.0
 
-	for i in range(len(arr_limbs)):
-		var limb = arr_limbs[i]
-		var strength = arr_strengths[i] / _strength_divider
-		var counterstrength = arr_counterstrengths[i] / _strength_divider
+    for i in range(len(arr_limbs)):
+        var limb = arr_limbs[i]
+        var strength = arr_strengths[i] / _strength_divider
+        var counterstrength = arr_counterstrengths[i] / _strength_divider
 
-		if Input.is_action_just_pressed("player.action"):
-			if limb is HoldActionComponent and limb.can_grab:
-				limb.grab()
-		else:
-			var error = _mouse_target - limb.global_position
-			var error_d = error - _prev_error[limb.name]
-			_prev_error[limb.name] = error
+        if Input.is_action_just_pressed("player.action"):
+            if limb is HoldActionComponent and limb.can_grab:
+                limb.grab()
+        else:
+            var error = _mouse_target - limb.global_position
+            var error_d = error - _prev_error[limb.name]
+            _prev_error[limb.name] = error
 
-			var base_impulse = (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse)
-			limb.update_energy(-(1.0 - movement_efficiency) * movement_energy_expenditure_multiplier * delta * base_impulse.length())
+            var base_impulse = (pid_gain_p * error + pid_gain_d * error_d).limit_length(max_impulse)
+            limb.update_energy(-(1.0 - movement_efficiency) * movement_energy_expenditure_multiplier * delta * base_impulse.length())
 
-			if limb.can_move:
-				limb.apply_central_impulse(strength * base_impulse)
+            if limb.can_move:
+                limb.apply_central_impulse(strength * base_impulse)
+                # if not _is_grabbing:
+                #     torso.apply_central_impulse(-strength * base_impulse)
+                # if _is_grounded:
+                #     torso.apply_central_impulse(-strength * base_impulse)
 
-			if limb.is_grabbing:
-				if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
-					limb.release()
-				else:
-					var counter_limb: RigidBody2D
-					if limb.name == "LHand":
-						counter_limb = l_upper_arm
-					elif limb.name == "LFoot":
-						counter_limb = l_upper_leg
-					elif limb.name == "RHand":
-						counter_limb = r_upper_arm
-					elif limb.name == "RFoot":
-						counter_limb = r_upper_leg
-					counter_limb.apply_central_impulse(counterstrength * base_impulse)
+            if limb.is_grabbing:
+                if limb.can_release() and not Input.is_action_pressed("player.block_hold"):
+                    limb.release()
+                else:
+                    var counter_limb: RigidBody2D
+                    if limb.name == "LHand":
+                        counter_limb = l_upper_arm
+                    elif limb.name == "LFoot":
+                        counter_limb = l_upper_leg
+                    elif limb.name == "RHand":
+                        counter_limb = r_upper_arm
+                    elif limb.name == "RFoot":
+                        counter_limb = r_upper_leg
+                    counter_limb.apply_central_impulse(counterstrength * base_impulse)
+                    # if _is_grounded:
+                    #     torso.apply_central_impulse(-counterstrength * base_impulse)
 
-	var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
-	for limb in [l_hand, r_hand, l_foot, r_foot]:
-		limb.hold_energy_multiplier = hold_energy_multiplier
+    var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
+    for limb in [l_hand, r_hand, l_foot, r_foot]:
+        limb.hold_energy_multiplier = hold_energy_multiplier

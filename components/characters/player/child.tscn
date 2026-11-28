@@ -1,0 +1,494 @@
+[gd_scene format=3 uid="uid://clst04ocr132j"]
+
+[ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_wf7k6"]
+[ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/hold_grabber.gd" id="2_7x2cf"]
+[ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="2_ljblp"]
+[ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_ljblp"]
+[ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="4_h6g7h"]
+[ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_40e5p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
+radius = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dc6tm"]
+radius = 15.0
+height = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jxfx"]
+size = Vector2(20, 28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qcb0d"]
+size = Vector3(20, 28, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qcb0d"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qcb0d"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jxfx"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dc6tm"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_42y4n"]
+radius = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_x0lae"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hn4f5"]
+radius = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wffr"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6wffr"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hn4f5"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hn4f5"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dc6tm"]
+radius = 3.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_qcb0d"]
+radius = 3.2
+height = 6.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qcb0d"]
+radius = 5.2
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_42y4n"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kkjo8"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dc6tm"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k8mmp"]
+radius = 4.0
+height = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kkjo8"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k8mmp"]
+radius = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kkjo8"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x0p2c"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k8mmp"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dro4v"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wffr"]
+radius = 3.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_kkjo8"]
+radius = 3.2
+height = 6.4
+
+[node name="Child" type="Node2D" unique_id=153948976]
+script = ExtResource("1_wf7k6")
+l_hand_strength = 1.0
+l_foot_strength = 1.0
+r_hand_strength = 1.0
+r_foot_strength = 1.0
+l_hand_counterstrength = 1.0
+l_foot_counterstrength = 1.0
+r_hand_counterstrength = 1.0
+r_foot_counterstrength = 1.0
+
+[node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
+
+[node name="Head" type="RigidBody2D" parent="Limbs" unique_id=1690116943]
+unique_name_in_owner = true
+position = Vector2(0, -51)
+collision_layer = 8
+collision_mask = 9
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head" unique_id=1969302791]
+shape = SubResource("CircleShape2D_5jxfx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Head" unique_id=1327445846]
+mesh = SubResource("SphereMesh_dc6tm")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/Head" unique_id=870185287 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_ljblp")
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=1994345623]
+shape = SubResource("CircleShape2D_5jxfx")
+
+[node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
+unique_name_in_owner = true
+position = Vector2(0, -22)
+collision_layer = 8
+collision_mask = 9
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Torso" unique_id=1808378647]
+shape = SubResource("RectangleShape2D_5jxfx")
+
+[node name="Camera" type="Camera2D" parent="Limbs/Torso" unique_id=1650704516]
+unique_name_in_owner = true
+offset = Vector2(0, -50)
+zoom = Vector2(2, 2)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Torso" unique_id=2088740277]
+mesh = SubResource("BoxMesh_qcb0d")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/Torso" unique_id=510798852 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_ljblp")
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Torso/GrabbableHold" unique_id=2117585168]
+shape = SubResource("RectangleShape2D_5jxfx")
+
+[node name="LUpperArm" type="RigidBody2D" parent="Limbs" unique_id=1667960088]
+unique_name_in_owner = true
+position = Vector2(-13, -23.000002)
+rotation = 0.2617994
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperArm" unique_id=258840834]
+shape = SubResource("CapsuleShape2D_qcb0d")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LUpperArm" unique_id=614350907]
+mesh = SubResource("CapsuleMesh_qcb0d")
+
+[node name="LLowerArm" type="RigidBody2D" parent="Limbs" unique_id=1283791978]
+unique_name_in_owner = true
+position = Vector2(-16, 0)
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm" unique_id=1653104025]
+shape = SubResource("CapsuleShape2D_5jxfx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LLowerArm" unique_id=417188363]
+mesh = SubResource("CapsuleMesh_dc6tm")
+
+[node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
+unique_name_in_owner = true
+position = Vector2(-16, 15)
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+script = ExtResource("2_7x2cf")
+max_energy = 1000.0
+energy_recovery = 100.0
+metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
+shape = SubResource("CircleShape2D_42y4n")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LHand" unique_id=600694935]
+mesh = SubResource("SphereMesh_x0lae")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/LHand" unique_id=347118541]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand/GroundDetector" unique_id=471916781]
+shape = SubResource("CircleShape2D_hn4f5")
+
+[node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
+unique_name_in_owner = true
+position = Vector2(-6, 0)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LUpperLeg" unique_id=620320907]
+shape = SubResource("CapsuleShape2D_6wffr")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LUpperLeg" unique_id=1852274352]
+mesh = SubResource("CapsuleMesh_6wffr")
+
+[node name="LLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=1966863946]
+unique_name_in_owner = true
+position = Vector2(-6, 18)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerLeg" unique_id=1803960348]
+shape = SubResource("CapsuleShape2D_hn4f5")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LLowerLeg" unique_id=920051736]
+mesh = SubResource("CapsuleMesh_hn4f5")
+
+[node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=1563119346]
+unique_name_in_owner = true
+position = Vector2(-6, 30)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+script = ExtResource("3_ljblp")
+max_energy = 500.0
+energy_recovery = 100.0
+metadata/_custom_type_script = "uid://dk6tso0e0owiy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
+shape = SubResource("CircleShape2D_dc6tm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/LFoot" unique_id=1730159917]
+mesh = SubResource("SphereMesh_qcb0d")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/LFoot" unique_id=566524109]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot/GroundDetector" unique_id=1440079581]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="RUpperArm" type="RigidBody2D" parent="Limbs" unique_id=690206314]
+unique_name_in_owner = true
+position = Vector2(13, -23)
+rotation = -0.2617994
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperArm" unique_id=747317916]
+shape = SubResource("CapsuleShape2D_42y4n")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RUpperArm" unique_id=255194164]
+mesh = SubResource("CapsuleMesh_kkjo8")
+
+[node name="RLowerArm" type="RigidBody2D" parent="Limbs" unique_id=638912797]
+unique_name_in_owner = true
+position = Vector2(16, 0)
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm" unique_id=1720830120]
+shape = SubResource("CapsuleShape2D_dc6tm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RLowerArm" unique_id=1023881918]
+mesh = SubResource("CapsuleMesh_k8mmp")
+
+[node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
+unique_name_in_owner = true
+position = Vector2(16, 15)
+collision_layer = 2
+mass = 0.5
+continuous_cd = 2
+script = ExtResource("2_7x2cf")
+max_energy = 1000.0
+energy_recovery = 100.0
+metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
+shape = SubResource("CircleShape2D_kkjo8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RHand" unique_id=775662071]
+mesh = SubResource("SphereMesh_x0lae")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/RHand" unique_id=1470626273]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand/GroundDetector" unique_id=1333854617]
+shape = SubResource("CircleShape2D_k8mmp")
+
+[node name="RUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=894916817]
+unique_name_in_owner = true
+position = Vector2(6, 0)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RUpperLeg" unique_id=383715966]
+shape = SubResource("CapsuleShape2D_kkjo8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RUpperLeg" unique_id=783026304]
+mesh = SubResource("CapsuleMesh_x0p2c")
+
+[node name="RLowerLeg" type="RigidBody2D" parent="Limbs" unique_id=721908408]
+unique_name_in_owner = true
+position = Vector2(6, 18)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerLeg" unique_id=1981932822]
+shape = SubResource("CapsuleShape2D_k8mmp")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RLowerLeg" unique_id=1180555854]
+mesh = SubResource("CapsuleMesh_dro4v")
+
+[node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1570652740]
+unique_name_in_owner = true
+position = Vector2(6, 30)
+collision_layer = 4
+collision_mask = 5
+mass = 0.5
+continuous_cd = 2
+script = ExtResource("3_ljblp")
+max_energy = 500.0
+energy_recovery = 100.0
+metadata/_custom_type_script = "uid://dk6tso0e0owiy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
+shape = SubResource("CircleShape2D_6wffr")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/RFoot" unique_id=2010108225]
+mesh = SubResource("SphereMesh_kkjo8")
+
+[node name="GroundDetector" type="Area2D" parent="Limbs/RFoot" unique_id=958445735]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot/GroundDetector" unique_id=1855399415]
+shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="Joints" type="Node2D" parent="." unique_id=633070352]
+
+[node name="Neck" type="PinJoint2D" parent="Joints" unique_id=830848084]
+unique_name_in_owner = true
+position = Vector2(0, -36)
+node_a = NodePath("../../Limbs/Torso")
+node_b = NodePath("../../Limbs/Head")
+disable_collision = false
+
+[node name="LShoulder" type="PinJoint2D" parent="Joints" unique_id=855109603]
+unique_name_in_owner = true
+position = Vector2(-11, -31)
+node_a = NodePath("../../Limbs/Torso")
+node_b = NodePath("../../Limbs/LUpperArm")
+
+[node name="LElbow" type="PinJoint2D" parent="Joints" unique_id=133854069]
+unique_name_in_owner = true
+position = Vector2(-16, -12)
+node_a = NodePath("../../Limbs/LUpperArm")
+node_b = NodePath("../../Limbs/LLowerArm")
+
+[node name="LWrist" type="PinJoint2D" parent="Joints" unique_id=1229356571]
+unique_name_in_owner = true
+position = Vector2(-16, 12)
+node_a = NodePath("../../Limbs/LLowerArm")
+node_b = NodePath("../../Limbs/LHand")
+
+[node name="LHip" type="PinJoint2D" parent="Joints" unique_id=963325252]
+unique_name_in_owner = true
+position = Vector2(-6, -10)
+node_a = NodePath("../../Limbs/Torso")
+node_b = NodePath("../../Limbs/LUpperLeg")
+
+[node name="LKnee" type="PinJoint2D" parent="Joints" unique_id=1885563232]
+unique_name_in_owner = true
+position = Vector2(-6, 9)
+node_a = NodePath("../../Limbs/LUpperLeg")
+node_b = NodePath("../../Limbs/LLowerLeg")
+
+[node name="LAnkle" type="PinJoint2D" parent="Joints" unique_id=929842268]
+unique_name_in_owner = true
+position = Vector2(-6, 27)
+node_a = NodePath("../../Limbs/LLowerLeg")
+node_b = NodePath("../../Limbs/LFoot")
+
+[node name="RShoulder" type="PinJoint2D" parent="Joints" unique_id=1149465008]
+unique_name_in_owner = true
+position = Vector2(11, -31)
+node_a = NodePath("../../Limbs/Torso")
+node_b = NodePath("../../Limbs/RUpperArm")
+
+[node name="RElbow" type="PinJoint2D" parent="Joints" unique_id=458123447]
+unique_name_in_owner = true
+position = Vector2(16, -12)
+node_a = NodePath("../../Limbs/RUpperArm")
+node_b = NodePath("../../Limbs/RLowerArm")
+
+[node name="RWrist" type="PinJoint2D" parent="Joints" unique_id=2086333967]
+unique_name_in_owner = true
+position = Vector2(16, 12)
+node_a = NodePath("../../Limbs/RLowerArm")
+node_b = NodePath("../../Limbs/RHand")
+
+[node name="RHip" type="PinJoint2D" parent="Joints" unique_id=1793681970]
+unique_name_in_owner = true
+position = Vector2(6, -10)
+node_a = NodePath("../../Limbs/Torso")
+node_b = NodePath("../../Limbs/RUpperLeg")
+
+[node name="RKnee" type="PinJoint2D" parent="Joints" unique_id=1331763765]
+unique_name_in_owner = true
+position = Vector2(6, 9)
+node_a = NodePath("../../Limbs/RUpperLeg")
+node_b = NodePath("../../Limbs/RLowerLeg")
+
+[node name="RAnkle" type="PinJoint2D" parent="Joints" unique_id=1730337474]
+unique_name_in_owner = true
+position = Vector2(6, 27)
+node_a = NodePath("../../Limbs/RLowerLeg")
+node_b = NodePath("../../Limbs/RFoot")
+
+[node name="LHandEnergyBar" parent="." unique_id=533220833 instance=ExtResource("4_h6g7h")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="RHandEnergyBar" parent="." unique_id=42454832 instance=ExtResource("4_h6g7h")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="LFootEnergyBar" parent="." unique_id=1543250253 instance=ExtResource("4_h6g7h")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="RFootEnergyBar" parent="." unique_id=885176340 instance=ExtResource("4_h6g7h")]
+offset_left = -64.0
+offset_top = -69.0
+offset_right = -64.0
+offset_bottom = -69.0
+
+[node name="DebugPlayerInfo" parent="." unique_id=1368442391 node_paths=PackedStringArray("player") instance=ExtResource("5_40e5p")]
+unique_name_in_owner = true
+offset = Vector2(400, 0)
+transform = Transform2D(1, 0, 0, 1, 400, 0)
+player = NodePath("..")

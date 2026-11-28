@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_42y4n"]
 [ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/hold_grabber.gd" id="2_42y4n"]
+[ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="2_xawoh"]
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_dc6tm"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
 [ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_k8mmp"]
@@ -105,7 +106,7 @@ radius = 8.0
 radius = 8.0
 height = 16.0
 
-[node name="Player" type="Node2D" unique_id=153948976]
+[node name="Mother" type="Node2D" unique_id=153948976]
 script = ExtResource("1_42y4n")
 
 [node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
@@ -124,6 +125,16 @@ shape = SubResource("CircleShape2D_5jxfx")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Head" unique_id=1327445846]
 mesh = SubResource("SphereMesh_dc6tm")
 
+[node name="GrabbableHold" type="Area2D" parent="Limbs/Head" unique_id=1109169029 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=1187809314]
+shape = SubResource("CircleShape2D_5jxfx")
+
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
 collision_layer = 8
@@ -134,12 +145,22 @@ continuous_cd = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Torso" unique_id=1808378647]
 shape = SubResource("RectangleShape2D_5jxfx")
 
-[node name="Camera2D" type="Camera2D" parent="Limbs/Torso" unique_id=1650704516]
+[node name="Camera" type="Camera2D" parent="Limbs/Torso" unique_id=1650704516]
+unique_name_in_owner = true
 offset = Vector2(0, -50)
 zoom = Vector2(2, 2)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Torso" unique_id=2088740277]
 mesh = SubResource("BoxMesh_qcb0d")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/Torso" unique_id=1586217374]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Torso/GrabbableHold" unique_id=1039188636]
+shape = SubResource("RectangleShape2D_5jxfx")
 
 [node name="LUpperArm" type="RigidBody2D" parent="Limbs" unique_id=1667960088]
 unique_name_in_owner = true
