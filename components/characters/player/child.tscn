@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://r2pbx8aqlo6o" path="res://components/characters/player/player.gd" id="1_wf7k6"]
 [ext_resource type="Script" uid="uid://dcq7hn5mhp5mp" path="res://common/character/hold_grabber.gd" id="2_7x2cf"]
 [ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="2_ljblp"]
+[ext_resource type="PackedScene" uid="uid://8e6qye33ootj" path="res://common/audio/character_player/character_player.tscn" id="3_h6g7h"]
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_ljblp"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="4_h6g7h"]
 [ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_40e5p"]
@@ -154,6 +155,9 @@ metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=1994345623]
 shape = SubResource("CircleShape2D_5jxfx")
+
+[node name="CharacterPlayer" parent="Limbs/Head" unique_id=1649890536 instance=ExtResource("3_h6g7h")]
+unique_name_in_owner = true
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
