@@ -24,4 +24,3 @@ func _input(event: InputEvent) -> void:
     if event.is_action_pressed("player.shift_model"):
         active_player_idx = (active_player_idx + 1) % len(players)
         _update_player()
-
