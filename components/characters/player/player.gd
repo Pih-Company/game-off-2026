@@ -184,8 +184,8 @@ func _physics_process(delta: float) -> void:
 
             if limb.can_move:
                 limb.apply_central_impulse(strength * base_impulse)
-                if not _is_grabbing:
-                    torso.apply_central_impulse(-strength * base_impulse)
+                # if not _is_grabbing:
+                #     torso.apply_central_impulse(-strength * base_impulse)
                 # if _is_grounded:
                 #     torso.apply_central_impulse(-strength * base_impulse)
 
@@ -203,8 +203,8 @@ func _physics_process(delta: float) -> void:
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(counterstrength * base_impulse)
-                    if _is_grounded:
-                        torso.apply_central_impulse(-counterstrength * base_impulse)
+                    # if _is_grounded:
+                    #     torso.apply_central_impulse(-counterstrength * base_impulse)
 
     var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
     for limb in [l_hand, r_hand, l_foot, r_foot]:
