@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://c7rmlvlshaft1"]
+
+[ext_resource type="PackedScene" uid="uid://c7rmlvl0tmpl1" path="res://components/levels/room_template/room_level.tscn" id="1_tmpl"]
+[ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/mother.tscn" id="2_mother"]
+[ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="3_child"]
+
+[sub_resource type="RectangleShape2D" id="Shape_RoomBottom"]
+size = Vector2(1920, 1080)
+
+[sub_resource type="RectangleShape2D" id="Shape_RoomMiddle"]
+size = Vector2(1920, 1080)
+
+[sub_resource type="RectangleShape2D" id="Shape_RoomTop"]
+size = Vector2(1920, 1080)
+
+[node name="Shaft" unique_id=929242153 instance=ExtResource("1_tmpl")]
+
+[node name="RoomBottom" type="Area2D" parent="Rooms" parent_id_path=PackedInt32Array(731204555) index="0" unique_id=929242154]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomBottom" index="0" unique_id=929242155]
+shape = SubResource("Shape_RoomBottom")
+debug_color = Color(0.9, 0.3, 0.6, 0.15)
+
+[node name="RoomMiddle" type="Area2D" parent="Rooms" parent_id_path=PackedInt32Array(731204555) index="1" unique_id=929242156]
+position = Vector2(0, -1080)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomMiddle" index="0" unique_id=929242157]
+shape = SubResource("Shape_RoomMiddle")
+debug_color = Color(0.9, 0.3, 0.6, 0.15)
+
+[node name="RoomTop" type="Area2D" parent="Rooms" parent_id_path=PackedInt32Array(731204555) index="2" unique_id=929242158]
+position = Vector2(0, -2160)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomTop" index="0" unique_id=929242159]
+shape = SubResource("Shape_RoomTop")
+debug_color = Color(0.9, 0.3, 0.6, 0.15)
+
+[node name="Mother" parent="." index="7" unique_id=929242160 instance=ExtResource("2_mother")]
+unique_name_in_owner = true
+position = Vector2(-200, 300)
+
+[node name="Child" parent="." index="8" unique_id=929242161 instance=ExtResource("3_child")]
+unique_name_in_owner = true
+position = Vector2(200, 300)
