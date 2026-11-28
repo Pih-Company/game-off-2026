@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://8e6qye33ootj"]
+
+[ext_resource type="Script" uid="uid://c6pg4xndg30vu" path="res://common/audio/character_player/character_player.gd" id="1_l67bi"]
+
+[node name="CharacterPlayer" type="AudioStreamPlayer2D" unique_id=1649890536]
+bus = &"Voices"
+script = ExtResource("1_l67bi")
