@@ -17,8 +17,8 @@ height = 30.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jxfx"]
 size = Vector2(20, 28)
 
-[sub_resource type="BoxMesh" id="BoxMesh_qcb0d"]
-size = Vector3(20, 28, 1)
+[sub_resource type="QuadMesh" id="QuadMesh_okj0h"]
+size = Vector2(20, 28)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qcb0d"]
 radius = 4.0
@@ -171,7 +171,7 @@ offset = Vector2(0, -50)
 zoom = Vector2(2, 2)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Torso" unique_id=2088740277]
-mesh = SubResource("BoxMesh_qcb0d")
+mesh = SubResource("QuadMesh_okj0h")
 
 [node name="GrabbableHold" type="Area2D" parent="Limbs/Torso" unique_id=510798852 node_paths=PackedStringArray("physics_body")]
 collision_layer = 8
