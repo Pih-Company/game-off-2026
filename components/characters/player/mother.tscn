@@ -114,6 +114,7 @@ height = 16.0
 
 [node name="Mother" type="Node2D" unique_id=153948976]
 script = ExtResource("1_42y4n")
+player_id = "mother"
 
 [node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
 
@@ -136,6 +137,7 @@ mesh = SubResource("SphereMesh_dc6tm")
 collision_layer = 8
 collision_mask = 14
 script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
 physics_body = NodePath("..")
 metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
@@ -161,10 +163,12 @@ zoom = Vector2(2, 2)
 material = ExtResource("4_joi5d")
 mesh = SubResource("QuadMesh_qcb0d")
 
-[node name="GrabbableHold" type="Area2D" parent="Limbs/Torso" unique_id=1586217374]
+[node name="GrabbableHold" type="Area2D" parent="Limbs/Torso" unique_id=1586217374 node_paths=PackedStringArray("physics_body")]
 collision_layer = 8
 collision_mask = 14
 script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
 metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Torso/GrabbableHold" unique_id=1039188636]
@@ -197,6 +201,17 @@ shape = SubResource("CapsuleShape2D_5jxfx")
 material = ExtResource("5_vt3f2")
 mesh = SubResource("CapsuleMesh_dc6tm")
 
+[node name="GrabbableHold" type="Area2D" parent="Limbs/LLowerArm" unique_id=1625910309 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerArm/GrabbableHold" unique_id=1239429872]
+shape = SubResource("CapsuleShape2D_5jxfx")
+
 [node name="LHand" type="RigidBody2D" parent="Limbs" unique_id=775349936]
 unique_name_in_owner = true
 position = Vector2(-39, 95)
@@ -218,6 +233,17 @@ mesh = SubResource("SphereMesh_x0lae")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand/GroundDetector" unique_id=471916781]
 shape = SubResource("CircleShape2D_hn4f5")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/LHand" unique_id=1853687453 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand/GrabbableHold" unique_id=983413278]
+shape = SubResource("CircleShape2D_42y4n")
 
 [node name="LUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=655468887]
 unique_name_in_owner = true
@@ -247,6 +273,17 @@ shape = SubResource("CapsuleShape2D_hn4f5")
 material = ExtResource("8_joi5d")
 mesh = SubResource("CapsuleMesh_hn4f5")
 
+[node name="GrabbableHold" type="Area2D" parent="Limbs/LLowerLeg" unique_id=1431820852 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LLowerLeg/GrabbableHold" unique_id=924147591]
+shape = SubResource("CapsuleShape2D_hn4f5")
+
 [node name="LFoot" type="RigidBody2D" parent="Limbs" unique_id=1563119346]
 unique_name_in_owner = true
 position = Vector2(-15, 124)
@@ -269,6 +306,17 @@ mesh = SubResource("SphereMesh_qcb0d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot/GroundDetector" unique_id=1440079581]
 shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/LFoot" unique_id=1080035463 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot/GrabbableHold" unique_id=1768010356]
+shape = SubResource("CircleShape2D_dc6tm")
 
 [node name="RUpperArm" type="RigidBody2D" parent="Limbs" unique_id=690206314]
 unique_name_in_owner = true
@@ -297,6 +345,17 @@ shape = SubResource("CapsuleShape2D_dc6tm")
 material = ExtResource("5_vt3f2")
 mesh = SubResource("CapsuleMesh_k8mmp")
 
+[node name="GrabbableHold" type="Area2D" parent="Limbs/RLowerArm" unique_id=947087535 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerArm/GrabbableHold" unique_id=1404305074]
+shape = SubResource("CapsuleShape2D_dc6tm")
+
 [node name="RHand" type="RigidBody2D" parent="Limbs" unique_id=794020084]
 unique_name_in_owner = true
 position = Vector2(39, 95)
@@ -318,6 +377,17 @@ mesh = SubResource("SphereMesh_x0lae")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand/GroundDetector" unique_id=1333854617]
 shape = SubResource("CircleShape2D_k8mmp")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/RHand" unique_id=971095143 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand/GrabbableHold" unique_id=306660284]
+shape = SubResource("CircleShape2D_kkjo8")
 
 [node name="RUpperLeg" type="RigidBody2D" parent="Limbs" unique_id=894916817]
 unique_name_in_owner = true
@@ -347,6 +417,17 @@ shape = SubResource("CapsuleShape2D_k8mmp")
 material = ExtResource("8_joi5d")
 mesh = SubResource("CapsuleMesh_dro4v")
 
+[node name="GrabbableHold" type="Area2D" parent="Limbs/RLowerLeg" unique_id=575105460 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RLowerLeg/GrabbableHold" unique_id=1731283644]
+shape = SubResource("CapsuleShape2D_k8mmp")
+
 [node name="RFoot" type="RigidBody2D" parent="Limbs" unique_id=1570652740]
 unique_name_in_owner = true
 position = Vector2(15, 124)
@@ -369,6 +450,17 @@ mesh = SubResource("SphereMesh_kkjo8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot/GroundDetector" unique_id=1855399415]
 shape = SubResource("CircleShape2D_qcb0d")
+
+[node name="GrabbableHold" type="Area2D" parent="Limbs/RFoot" unique_id=1800462280 node_paths=PackedStringArray("physics_body")]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("2_xawoh")
+players_ban = Array[String](["mother"])
+physics_body = NodePath("..")
+metadata/_custom_type_script = "uid://chb3jajoiocwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot/GrabbableHold" unique_id=2028676636]
+shape = SubResource("CircleShape2D_6wffr")
 
 [node name="Joints" type="Node2D" parent="." unique_id=633070352]
 

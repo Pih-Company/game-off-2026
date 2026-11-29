@@ -11,6 +11,7 @@ const HOLDS_COLLISION_LAYER: int = 1 << 4  # Tiles are in 5
 
 
 # Control variables
+var player_id: String
 var timer: Timer
 var can_move := true
 var can_grab := false
