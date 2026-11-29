@@ -16,7 +16,6 @@ func on_body_entered(body: RigidBody2D) -> void:
             return
         body.touching_hold_nodes += 1
         body.node_hold_energy_cost = energy_cost
-    if body is HoldGrabber:
         body.hold_physics_body = physics_body
 
 
@@ -30,8 +29,7 @@ func on_body_exited(body: RigidBody2D) -> void:
     if body.touching_hold_nodes > 0:
         return
     body.node_hold_energy_cost = 0.0
-    if body is HoldGrabber:
-        body.hold_physics_body = null
+    body.hold_physics_body = null
 
 
 func _ready() -> void:
