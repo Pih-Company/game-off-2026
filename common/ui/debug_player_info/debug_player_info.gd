@@ -12,6 +12,11 @@ extends CanvasLayer
 @onready var r_hand: Label = %RHandEnergy/Value
 @onready var l_foot: Label = %LFootEnergy/Value
 @onready var r_foot: Label = %RFootEnergy/Value
+@onready var audio_stream_playing: Label = %AudioPlayerStream/Value
+@onready var delta_last_idle_played: Label = %DeltaLastIdleSound/Value
+@onready var torso_speed_roc: Label = %TorsoSpeedROC/Value
+@onready var accel_triggered: Label = %AccelAudioTrigger/Value
+
 @onready var god_mode: CheckButton = %GodModeToggle/Value
 @onready var force_grounded: CheckButton = %ForceGroundedToggle/Value
 @onready var force_grabbing: CheckButton = %ForceGrabbingToggle/Value
@@ -44,3 +49,10 @@ func _process(_delta: float) -> void:
     r_hand.text = "%.1f / %.1f" % [player.r_hand.energy, player.r_hand.max_energy]
     l_foot.text = "%.1f / %.1f" % [player.l_foot.energy, player.l_foot.max_energy]
     r_foot.text = "%.1f / %.1f" % [player.r_foot.energy, player.r_foot.max_energy]
+    var _audio_label: StringName = ""
+    if player.audio_player.playing:
+        _audio_label = player.audio_player.stream.resource_name
+    audio_stream_playing.text = "%s" % _audio_label
+    delta_last_idle_played.text = "%.1f" % player.delta_last_idle_played
+    torso_speed_roc.text = "%.1f" % player.accel_smoothed
+    accel_triggered.text = "%s" % player.accel_triggered
