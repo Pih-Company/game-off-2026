@@ -18,10 +18,13 @@ extends Node2D
 @export var movement_energy_expenditure_multiplier := 1.0
 
 # Sound playing
-# @export var min_idle_sound_period: float = 10.0
-# @export var max_idle_sound_period: float = 60.0
 @export var min_idle_sound_period: float = 1.0
-@export var max_idle_sound_period: float = 6.0
+# @export var max_idle_sound_period: float = 60.0
+@export var idle_sound_prob_per_second: float = 0.1
+@export var torso_acc_audio_threshold: float = 3000.0
+const ACCEL_SMOOTHING := 0.2
+const ACCEL_HYSTERESIS := 0.7
+var accel_triggered := false
 
 # Cheats
 @export var cheat_god_mode: bool = false
@@ -78,6 +81,11 @@ extends Node2D
 
 # Sound
 var delta_last_idle_played := 0.0
+# var torso_speed_rate_of_change: float
+var torso_speed_rate_of_change: Vector2
+var accel_vec_smoothed: Vector2 = Vector2.ZERO
+var accel_smoothed: float = 0.0
+@onready var torso_prev_velocity: Vector2 = torso.linear_velocity
 
 var _is_grounded := false
 var _is_grabbing := false
@@ -102,6 +110,7 @@ func _on_ground_detector_exit(_body: Node2D) -> void:
 
 func _on_grabbed() -> void:
     _num_holding += 1
+    audio_player.play_grab()
 
 
 func _on_released() -> void:
@@ -127,7 +136,7 @@ func _input(event: InputEvent) -> void:
         audio_player.play_debug()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
     _mouse_target = get_global_mouse_position()
 
     l_hand_bar.position = l_hand.position - energy_bar_offset
@@ -142,6 +151,13 @@ func _process(_delta: float) -> void:
 
     _is_grabbing = (_num_holding > 0) or cheat_force_grabbing
     _is_grounded = (_num_grounded > 0) or cheat_force_grounded
+
+    # Audio management
+    if not audio_player.playing and delta_last_idle_played >= min_idle_sound_period and (randf() < 1 - exp(-idle_sound_prob_per_second * delta)):
+        audio_player.play_idle()
+        delta_last_idle_played = 0.0
+    else:
+        delta_last_idle_played += delta
 
 
 func _check_camera() -> void:
@@ -226,3 +242,23 @@ func _physics_process(delta: float) -> void:
     var hold_energy_multiplier = 1.0 / clamp(_num_holding, 1, 4)
     for limb in [l_hand, r_hand, l_foot, r_foot]:
         limb.hold_energy_multiplier = hold_energy_multiplier
+
+    # Audio management
+    # torso_speed_rate_of_change = (torso.linear_velocity.length() - torso_prev_velocity.length()) / delta
+    if delta <= 0.0:
+        # torso_speed_rate_of_change = 0.0
+        torso_speed_rate_of_change = Vector2.ZERO
+    else:
+        torso_speed_rate_of_change = ((torso.linear_velocity - torso_prev_velocity) / delta)
+    accel_vec_smoothed += (1.0 - exp(-delta / ACCEL_SMOOTHING)) * (torso_speed_rate_of_change - accel_vec_smoothed)
+    accel_smoothed = accel_vec_smoothed.length()
+
+    # if not audio_player.playing and torso_speed_rate_of_change >= torso_acc_audio_threshold:
+    if not accel_triggered and accel_smoothed >= torso_acc_audio_threshold:
+        accel_triggered = true
+        if not audio_player.playing:
+            audio_player.play_acc()
+    elif accel_triggered and accel_smoothed < torso_acc_audio_threshold * ACCEL_HYSTERESIS:
+        accel_triggered = false
+
+    torso_prev_velocity = torso.linear_velocity
