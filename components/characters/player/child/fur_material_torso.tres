@@ -1,12 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://2m3035qnw14v"]
 
 [ext_resource type="Shader" uid="uid://cgwyhvscvty5k" path="res://components/characters/player/fur_quad.gdshader" id="1_30cd6"]
-[ext_resource type="Texture2D" uid="uid://ubwju5utahe4" path="res://resources/debug/otto.png" id="2_7vak3"]
+[ext_resource type="Texture2D" uid="uid://g1tqhpciiow4" path="res://components/characters/player/child/fur_texture_2.png" id="2_30cd6"]
 
 [resource]
 shader = ExtResource("1_30cd6")
-shader_parameter/bg_texture = ExtResource("2_7vak3")
-shader_parameter/bg_size = Vector2(128, 128)
+shader_parameter/bg_texture = ExtResource("2_30cd6")
+shader_parameter/bg_size = Vector2(52, 52)
 shader_parameter/quad_size = Vector2(20, 28)
 shader_parameter/border_color = Color(0, 0, 0, 0.5)
 shader_parameter/border_px = 5.0

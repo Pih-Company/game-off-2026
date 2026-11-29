@@ -1,12 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ct1b8jiw5rodk"]
 
 [ext_resource type="Shader" uid="uid://clnps7b2tlsxn" path="res://components/characters/player/fur_sphere.gdshader" id="1_n2rr8"]
-[ext_resource type="Texture2D" uid="uid://ubwju5utahe4" path="res://resources/debug/otto.png" id="2_ihpru"]
+[ext_resource type="Texture2D" uid="uid://g1tqhpciiow4" path="res://components/characters/player/child/fur_texture_2.png" id="2_n2rr8"]
 
 [resource]
 shader = ExtResource("1_n2rr8")
-shader_parameter/bg_texture = ExtResource("2_ihpru")
-shader_parameter/bg_size = Vector2(128, 128)
+shader_parameter/bg_texture = ExtResource("2_n2rr8")
+shader_parameter/bg_size = Vector2(52, 52)
 shader_parameter/sphere_radius = 4.0
 shader_parameter/border_color = Color(0, 0, 0, 0.5)
 shader_parameter/border_px = 10.0
