@@ -35,17 +35,25 @@ func recreate_vine() -> void:
     var hold: GrabbableHold
     var collider: CollisionShape2D
     var collider_shape: Shape2D
+    var mesh: MeshInstance2D
+    var mesh_shape: Mesh
     for i in range(num_segments):
-
         # Create collision shape
         collider = CollisionShape2D.new()
         collider_shape = RectangleShape2D.new()
         collider_shape.size = Vector2(segment_width_px, segment_length_px)
         collider.shape = collider_shape
 
+        # Create mesh
+        mesh = MeshInstance2D.new()
+        mesh_shape = BoxMesh.new()
+        mesh_shape.size = Vector3(segment_width_px, segment_length_px, 1.0)
+        mesh.mesh = mesh_shape
+
         # Create segment
         segment = RigidBody2D.new()
         segment.add_child(collider)
+        segment.add_child(mesh)
         segment.position.y = i * segment_length_px + 0.5 * segment_length_px  # Half a segment of offset
         segment.set_collision_layer_value(1, false)
 

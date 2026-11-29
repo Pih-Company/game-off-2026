@@ -33,11 +33,11 @@ func _ready() -> void:
     body_exited.connect(on_body_exited)
 
 
-func _draw() -> void:
-    var inv := global_transform.affine_inverse()
-    for child in self.get_children():
-        if not (child is CollisionShape2D and child.shape):
-            continue
-        draw_set_transform_matrix(inv * child.global_transform)
-        child.shape.draw(get_canvas_item(), color)
-    draw_set_transform_matrix(Transform2D.IDENTITY)
+# func _draw() -> void:
+#     var inv := global_transform.affine_inverse()
+#     for child in self.get_children():
+#         if not (child is CollisionShape2D and child.shape):
+#             continue
+#         draw_set_transform_matrix(inv * child.global_transform)
+#         child.shape.draw(get_canvas_item(), color)
+#     draw_set_transform_matrix(Transform2D.IDENTITY)
