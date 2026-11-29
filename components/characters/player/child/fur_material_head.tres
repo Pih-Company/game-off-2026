@@ -9,6 +9,6 @@ shader = ExtResource("1_adfu1")
 shader_parameter/bg_texture = ExtResource("2_j7odf")
 shader_parameter/overlay_texture = ExtResource("3_dnain")
 shader_parameter/bg_size = Vector2(128, 128)
-shader_parameter/sphere_radius = 25.0
+shader_parameter/sphere_radius = 15.0
 shader_parameter/border_color = Color(0, 0, 0, 0.5)
 shader_parameter/border_px = 5.0

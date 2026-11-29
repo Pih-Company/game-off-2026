@@ -7,6 +7,6 @@
 shader = ExtResource("1_n1des")
 shader_parameter/bg_texture = ExtResource("2_c4n01")
 shader_parameter/bg_size = Vector2(128, 128)
-shader_parameter/sphere_radius = 8.0
+shader_parameter/sphere_radius = 3.2
 shader_parameter/border_color = Color(0, 0, 0, 0.5)
 shader_parameter/border_px = 10.0
