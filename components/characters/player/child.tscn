@@ -494,6 +494,6 @@ offset_bottom = -69.0
 
 [node name="DebugPlayerInfo" parent="." unique_id=1368442391 node_paths=PackedStringArray("player") instance=ExtResource("5_40e5p")]
 unique_name_in_owner = true
-offset = Vector2(400, 0)
-transform = Transform2D(1, 0, 0, 1, 400, 0)
+offset = Vector2(600, 0)
+transform = Transform2D(1, 0, 0, 1, 600, 0)
 player = NodePath("..")
