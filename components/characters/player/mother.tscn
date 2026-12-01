@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://chb3jajoiocwf" path="res://common/holds/grabbable_hold.gd" id="2_xawoh"]
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_dc6tm"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
-[ext_resource type="Material" uid="uid://cccofwcq3rawa" path="res://components/characters/player/mother/fur_material_torso.tres" id="4_joi5d"]
 [ext_resource type="PackedScene" uid="uid://8e6qye33ootj" path="res://common/audio/character_player/character_player.tscn" id="3_okj0h"]
+[ext_resource type="Material" uid="uid://cccofwcq3rawa" path="res://components/characters/player/mother/fur_material_torso.tres" id="4_joi5d"]
 [ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_k8mmp"]
 [ext_resource type="Material" uid="uid://u57cwtbkeu24" path="res://components/characters/player/mother/fur_material_arm.tres" id="5_vt3f2"]
 [ext_resource type="Material" uid="uid://bsg2uytl8b8nw" path="res://components/characters/player/mother/fur_material_hand.tres" id="7_joi5d"]
@@ -224,7 +224,7 @@ collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 max_energy = 1000.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
@@ -297,7 +297,7 @@ collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
 max_energy = 500.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
@@ -368,7 +368,7 @@ collision_layer = 2
 continuous_cd = 2
 script = ExtResource("2_42y4n")
 max_energy = 1000.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
@@ -441,7 +441,7 @@ collision_mask = 5
 continuous_cd = 2
 script = ExtResource("3_dc6tm")
 max_energy = 500.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
