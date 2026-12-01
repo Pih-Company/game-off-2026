@@ -117,6 +117,7 @@ height = 16.0
 [node name="Mother" type="Node2D" unique_id=153948976]
 script = ExtResource("1_42y4n")
 player_id = "mother"
+can_throw = true
 
 [node name="Limbs" type="Node2D" parent="." unique_id=1957602546]
 
