@@ -19,13 +19,12 @@ corner_radius_bottom_left = 10
 script = ExtResource("1_v1neb")
 
 [node name="MarginContainer" type="PanelContainer" parent="." unique_id=40011953]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 320.0
+offset_bottom = 475.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_kucch")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2133564112]
-custom_minimum_size = Vector2(300, 0)
-custom_maximum_size = Vector2(400, -1)
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=647007044]
@@ -136,6 +135,61 @@ layout_mode = 2
 text = "r_foot_energy"
 
 [node name="Value" type="Label" parent="MarginContainer/VBoxContainer/RFootEnergy" unique_id=874691493]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=2124003429]
+layout_mode = 2
+
+[node name="AudioPlayerStream" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=419401843]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/AudioPlayerStream" unique_id=813902639]
+layout_mode = 2
+text = "audio_stream_playing"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/AudioPlayerStream" unique_id=1188295546]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="DeltaLastIdleSound" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=146115418]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/DeltaLastIdleSound" unique_id=623032834]
+layout_mode = 2
+text = "delta_last_idle_played"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/DeltaLastIdleSound" unique_id=384077635]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="TorsoSpeedROC" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=474575080]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/TorsoSpeedROC" unique_id=115054786]
+layout_mode = 2
+text = "torso_speed_rate_of_change"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/TorsoSpeedROC" unique_id=1734568662]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="AccelAudioTrigger" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2079265253]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/AccelAudioTrigger" unique_id=2139543186]
+layout_mode = 2
+text = "accel_triggered"
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/AccelAudioTrigger" unique_id=2022199407]
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2

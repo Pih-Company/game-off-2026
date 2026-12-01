@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dk6tso0e0owiy" path="res://common/character/hold_stopper.gd" id="3_dc6tm"]
 [ext_resource type="PackedScene" uid="uid://wetug86mucaj" path="res://common/ui/debug_energy/debug_energy_bar.tscn" id="3_kkjo8"]
 [ext_resource type="Material" uid="uid://cccofwcq3rawa" path="res://components/characters/player/mother/fur_material_torso.tres" id="4_joi5d"]
+[ext_resource type="PackedScene" uid="uid://8e6qye33ootj" path="res://common/audio/character_player/character_player.tscn" id="3_okj0h"]
 [ext_resource type="PackedScene" uid="uid://ohbld8xxq5jv" path="res://common/ui/debug_player_info/debug_player_info.tscn" id="5_k8mmp"]
 [ext_resource type="Material" uid="uid://u57cwtbkeu24" path="res://components/characters/player/mother/fur_material_arm.tres" id="5_vt3f2"]
 [ext_resource type="Material" uid="uid://bsg2uytl8b8nw" path="res://components/characters/player/mother/fur_material_hand.tres" id="7_joi5d"]
@@ -144,6 +145,9 @@ metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=247362097]
 shape = SubResource("CapsuleShape2D_joi5d")
+
+[node name="CharacterPlayer" parent="Limbs/Head" unique_id=1649890536 instance=ExtResource("3_okj0h")]
+unique_name_in_owner = true
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
