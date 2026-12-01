@@ -5,16 +5,17 @@ extends AudioStreamPlayer2D
 
 
 var idle_audios: Array[AudioStream] = [
-    load("%s/debug_audio_1.wav" % audio_base),
+    # load("%s/debug_audio_1.wav" % audio_base),
 ]
 var grab_audios: Array[AudioStream] = [
-    load("%s/debug_audio_2.wav" % audio_base),
+    # load("%s/debug_audio_2.wav" % audio_base),
 ]
 var acc_audios: Array[AudioStream] = [
-    load("%s/debug_audio_3.wav" % audio_base),
+    # load("%s/debug_audio_3.wav" % audio_base),
+    preload("res://resources/audio/effects/thud.mp3")
 ]
 var debug_audios: Array[AudioStream] = [
-    load("%s/debug_audio_4.wav" % audio_base),
+    # load("%s/debug_audio_4.wav" % audio_base),
 ]
 
 
@@ -33,6 +34,8 @@ func _get_random_index(size: int) -> int:
 
 
 func get_audio_from_arr(arr: Array[AudioStream]) -> AudioStream:
+    if len(arr) == 0:
+        return null
     return arr[_get_random_index(len(arr))]
 
 
