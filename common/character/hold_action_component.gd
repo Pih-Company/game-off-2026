@@ -148,6 +148,7 @@ func release() -> void:
     can_move = true
 
     # set_deferred("freeze", false)
+    hold_physics_body = null
     hold_joint.node_a = ""
     hold_joint.node_b = ""
 

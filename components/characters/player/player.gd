@@ -17,6 +17,10 @@ extends Node2D
 @export var pid_gain_d := 10.0
 @export var max_impulse := 100.0
 
+# Throwing
+@export var can_throw := false
+@export var throw_strength := 3.0
+
 @export var movement_efficiency := 0.1
 @export var movement_energy_expenditure_multiplier := 1.0
 
@@ -244,6 +248,8 @@ func _physics_process(delta: float) -> void:
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(counterstrength * base_impulse)
+                    if limb.hold_physics_body and can_throw:
+                        limb.hold_physics_body.apply_central_impulse(throw_strength * base_impulse)
                     # if _is_grounded:
                     #     torso.apply_central_impulse(-counterstrength * base_impulse)
 

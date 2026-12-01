@@ -1,10 +1,10 @@
-[gd_scene format=4 uid="uid://bscgmucguto3q"]
+[gd_scene format=4 uid="uid://cjkc4oxuh2u2w"]
 
 [ext_resource type="PackedScene" uid="uid://bn6r7gfo5vqn8" path="res://components/levels/base/base_level.tscn" id="1_uci4f"]
 [ext_resource type="PackedScene" uid="uid://cw0g8rgoo0xg2" path="res://components/characters/player/mother.tscn" id="2_aub48"]
 [ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="2_n24ri"]
-[ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="3_j5c5b"]
 [ext_resource type="Script" uid="uid://daf5be7dxfwcd" path="res://components/map_elements/vines/vine_knot.gd" id="3_b7jqc"]
+[ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="3_j5c5b"]
 [ext_resource type="Script" uid="uid://bw6ucdwwndoi8" path="res://common/rooms/camera_room.gd" id="4_s1vsz"]
 [ext_resource type="Script" uid="uid://f2mrp04e883f" path="res://components/map_elements/fall_zone.gd" id="5_cdzf3"]
 [ext_resource type="TileSet" uid="uid://3wr415bsspka" path="res://resources/tilesets/main_tileset.tres" id="6_k7pbn"]
