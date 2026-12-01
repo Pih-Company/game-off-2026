@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bl1gghyfjx85k" path="res://resources/icons/space.png" id="9_qhxeq"]
 [ext_resource type="Texture2D" uid="uid://dhdkctyamag8s" path="res://resources/icons/tab.png" id="10_qhxeq"]
 [ext_resource type="Script" uid="uid://dyc5tdhivmkv6" path="res://components/map_elements/win_zone.gd" id="16_dxnnn"]
+[ext_resource type="AudioStream" uid="uid://dqi2mvp32esw2" path="res://resources/audio/effects/scream.mp3" id="16_rpex2"]
 [ext_resource type="AudioStream" uid="uid://d3cpsk3dbk55w" path="res://resources/audio/effects/yay.mp3" id="18_ucpgn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5fxq8"]
@@ -251,12 +252,17 @@ debug_color = Color(0.9, 0.3, 0.6, 0.15)
 zoom = Vector2(0.8, 0.8)
 script = ExtResource("8_dhrx4")
 
-[node name="FallZone" type="Area2D" parent="." index="9" unique_id=2042126952]
-position = Vector2(2000, 800)
+[node name="FallZone" type="Area2D" parent="." index="9" unique_id=2042126952 node_paths=PackedStringArray("audio_player")]
+position = Vector2(1717, 937)
 script = ExtResource("5_cdzf3")
+audios = Array[AudioStream]([ExtResource("16_rpex2")])
+audio_player = NodePath("ScreamPlay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" index="0" unique_id=1365683613]
 shape = SubResource("RectangleShape2D_38v2i")
+
+[node name="ScreamPlay" type="AudioStreamPlayer" parent="FallZone" index="1" unique_id=346777947]
+bus = &"Celebrations"
 
 [node name="WinZone" type="Area2D" parent="." index="10" unique_id=549250033 node_paths=PackedStringArray("win_screen", "audio_player")]
 position = Vector2(-5, -1)
