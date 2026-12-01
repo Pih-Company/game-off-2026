@@ -248,7 +248,7 @@ func _physics_process(delta: float) -> void:
                     elif limb.name == "RFoot":
                         counter_limb = r_upper_leg
                     counter_limb.apply_central_impulse(counterstrength * base_impulse)
-                    if limb.hold_physics_body and can_throw:
+                    if limb.hold_physics_body and limb.hold_physics_body is RigidBody2D and can_throw:
                         limb.hold_physics_body.apply_central_impulse(throw_strength * base_impulse)
                     # if _is_grounded:
                     #     torso.apply_central_impulse(-counterstrength * base_impulse)
