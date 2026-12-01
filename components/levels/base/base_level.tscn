@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bk5a68y041j2e" path="res://components/levels/base/character_swapper.gd" id="1_hwod5"]
 [ext_resource type="AudioStream" uid="uid://d62j0cxa1652" path="res://resources/audio/bgm/MSTR_NT_Nature_TW02.wav" id="2_4eokd"]
+[ext_resource type="Script" uid="uid://bmpa2jt26sc26" path="res://components/levels/base/level_music.gd" id="3_mf8wy"]
 
 [node name="BaseLevel" type="Node2D" unique_id=244018596]
 
@@ -14,3 +15,4 @@ script = ExtResource("1_hwod5")
 stream = ExtResource("2_4eokd")
 autoplay = true
 bus = &"Background"
+script = ExtResource("3_mf8wy")
