@@ -5,11 +5,23 @@
 [ext_resource type="Script" uid="uid://b8f4c147xm1y5" path="res://components/map_elements/vines/vine_root.gd" id="2_n24ri"]
 [ext_resource type="Script" uid="uid://daf5be7dxfwcd" path="res://components/map_elements/vines/vine_knot.gd" id="3_b7jqc"]
 [ext_resource type="PackedScene" uid="uid://clst04ocr132j" path="res://components/characters/player/child.tscn" id="3_j5c5b"]
+[ext_resource type="Shader" uid="uid://bgrovee01ge63" path="res://resources/icons/invert_color.gdshader" id="4_lfkgq"]
 [ext_resource type="Script" uid="uid://bw6ucdwwndoi8" path="res://common/rooms/camera_room.gd" id="4_s1vsz"]
+[ext_resource type="Texture2D" uid="uid://cyjq7mgawv2aq" path="res://resources/icons/mouse-r.png" id="5_6pgll"]
 [ext_resource type="Script" uid="uid://f2mrp04e883f" path="res://components/map_elements/fall_zone.gd" id="5_cdzf3"]
 [ext_resource type="TileSet" uid="uid://3wr415bsspka" path="res://resources/tilesets/main_tileset.tres" id="6_k7pbn"]
+[ext_resource type="Texture2D" uid="uid://d35lgsdcnyw78" path="res://resources/icons/keycap-a.png" id="6_qtk7a"]
 [ext_resource type="TileSet" uid="uid://cel1wk61twftv" path="res://resources/tilesets/jungle_tileset.tres" id="7_0px1r"]
+[ext_resource type="Texture2D" uid="uid://bkcoygvfapft6" path="res://resources/icons/keycap-d.png" id="7_8r046"]
+[ext_resource type="Texture2D" uid="uid://gepvnvgpjtbg" path="res://resources/icons/shift.png" id="8_8r046"]
 [ext_resource type="Script" uid="uid://bcewe6m14evvv" path="res://common/rooms/room_camera.gd" id="8_dhrx4"]
+[ext_resource type="Texture2D" uid="uid://bl1gghyfjx85k" path="res://resources/icons/space.png" id="9_qhxeq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fxq8"]
+shader = ExtResource("4_lfkgq")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fxq8"]
+load_path = "res://.godot/imported/mouse-l.png-11dfa7612eacbca3c6a158eaf5a50270.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5o504"]
 size = Vector2(1920, 1080)
@@ -55,6 +67,78 @@ z_index = 2
 position = Vector2(2483.2, 179.2)
 script = ExtResource("3_b7jqc")
 vine = NodePath("../TangledVine2")
+
+[node name="Tutorial" type="Node2D" parent="Scenery" parent_id_path=PackedInt32Array(1854042219) index="5" unique_id=2126558062]
+position = Vector2(353, 156)
+scale = Vector2(1.5758458, 1.5758458)
+
+[node name="MouseLeft" type="Sprite2D" parent="Scenery/Tutorial" index="0" unique_id=627662924]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-679.99994, -353.99997)
+scale = Vector2(0.05, 0.05)
+texture = SubResource("CompressedTexture2D_5fxq8")
+
+[node name="MouseRight" type="Sprite2D" parent="Scenery/Tutorial" index="1" unique_id=1565235443]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-635, -353.99997)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("5_6pgll")
+
+[node name="MouseLabel" type="Label" parent="Scenery/Tutorial" index="2" unique_id=772449518]
+offset_left = -604.0
+offset_top = -372.0
+offset_right = 3665.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 24
+text = "Left/right hands"
+
+[node name="KeyA" type="Sprite2D" parent="Scenery/Tutorial" index="3" unique_id=38844399]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-679.99994, -311.4)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("6_qtk7a")
+
+[node name="KeyD" type="Sprite2D" parent="Scenery/Tutorial" index="4" unique_id=1444376665]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-635, -311.4)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("7_8r046")
+
+[node name="KeysLabel" type="Label" parent="Scenery/Tutorial" index="5" unique_id=469546187]
+offset_left = -604.0
+offset_top = -330.0
+offset_right = 3665.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 24
+text = "Left/right feet"
+
+[node name="KeyShift" type="Sprite2D" parent="Scenery/Tutorial" index="6" unique_id=1582793566]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-658, -272.00003)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("8_8r046")
+
+[node name="ShiftLabel" type="Label" parent="Scenery/Tutorial" index="7" unique_id=1903216618]
+offset_left = -604.0
+offset_top = -289.0
+offset_right = 3665.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 24
+text = "Move without releasing"
+
+[node name="KeySpace" type="Sprite2D" parent="Scenery/Tutorial" index="8" unique_id=690833187]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-658, -232)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("9_qhxeq")
+
+[node name="SpaceLabel" type="Label" parent="Scenery/Tutorial" index="9" unique_id=820324858]
+offset_left = -604.0
+offset_top = -249.0
+offset_right = 3665.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 24
+text = "Grab"
 
 [node name="Holds" type="TileMapLayer" parent="." index="2" unique_id=1195665715]
 z_index = 2
