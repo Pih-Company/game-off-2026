@@ -1,14 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://35fugrgfn8d6"]
 
-[ext_resource type="Shader" uid="uid://clnps7b2tlsxn" path="res://components/characters/player/fur_sphere.gdshader" id="1_adfu1"]
+[ext_resource type="Shader" uid="uid://v8kgj61rdyts" path="res://components/characters/player/fur_bean.gdshader" id="1_adfu1"]
 [ext_resource type="Texture2D" uid="uid://g1tqhpciiow4" path="res://components/characters/player/child/fur_texture_2.png" id="2_adfu1"]
-[ext_resource type="Texture2D" uid="uid://dmus8ie06gu6a" path="res://resources/debug/smiley.png" id="3_dnain"]
+[ext_resource type="Texture2D" uid="uid://dtema1y4yfddn" path="res://components/characters/player/child/face-wide.png" id="3_adfu1"]
 
 [resource]
 shader = ExtResource("1_adfu1")
 shader_parameter/bg_texture = ExtResource("2_adfu1")
-shader_parameter/overlay_texture = ExtResource("3_dnain")
+shader_parameter/overlay_texture = ExtResource("3_adfu1")
 shader_parameter/bg_size = Vector2(52, 52)
-shader_parameter/sphere_radius = 15.0
+shader_parameter/radius = 11.0
+shader_parameter/height = 30.0
 shader_parameter/border_color = Color(0, 0, 0, 0.5)
 shader_parameter/border_px = 5.0

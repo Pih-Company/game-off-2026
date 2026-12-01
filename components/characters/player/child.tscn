@@ -13,11 +13,11 @@
 [ext_resource type="Material" uid="uid://dakvyxv68ninq" path="res://components/characters/player/child/fur_material_leg.tres" id="8_fwbox"]
 [ext_resource type="Material" uid="uid://b2cfgc65pmx3k" path="res://components/characters/player/child/fur_material_feet.tres" id="10_imi6x"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5jxfx"]
-radius = 15.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vt3f2"]
+radius = 11.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_dc6tm"]
-radius = 15.0
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fwbox"]
+radius = 11.0
 height = 30.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jxfx"]
@@ -147,11 +147,11 @@ mass = 0.5
 continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head" unique_id=1969302791]
-shape = SubResource("CircleShape2D_5jxfx")
+shape = SubResource("CapsuleShape2D_vt3f2")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Limbs/Head" unique_id=1327445846]
 material = ExtResource("2_h6g7h")
-mesh = SubResource("SphereMesh_dc6tm")
+mesh = SubResource("CapsuleMesh_fwbox")
 
 [node name="GrabbableHold" type="Area2D" parent="Limbs/Head" unique_id=870185287 node_paths=PackedStringArray("physics_body")]
 collision_layer = 8
@@ -161,8 +161,8 @@ players_ban = Array[String](["child"])
 physics_body = NodePath("..")
 metadata/_custom_type_script = "uid://chb3jajoiocwf"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=1994345623]
-shape = SubResource("CircleShape2D_5jxfx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/Head/GrabbableHold" unique_id=2012546998]
+shape = SubResource("CapsuleShape2D_vt3f2")
 
 [node name="Torso" type="RigidBody2D" parent="Limbs" unique_id=1697480899]
 unique_name_in_owner = true
