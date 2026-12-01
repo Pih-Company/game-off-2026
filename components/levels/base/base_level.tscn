@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn6r7gfo5vqn8"]
 
 [ext_resource type="Script" uid="uid://bk5a68y041j2e" path="res://components/levels/base/character_swapper.gd" id="1_hwod5"]
+[ext_resource type="AudioStream" uid="uid://d62j0cxa1652" path="res://resources/audio/bgm/MSTR_NT_Nature_TW02.wav" id="2_4eokd"]
 
 [node name="BaseLevel" type="Node2D" unique_id=244018596]
 
@@ -8,3 +9,8 @@
 
 [node name="CharacterSwapper" type="Node" parent="." unique_id=2015174065]
 script = ExtResource("1_hwod5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2093998830]
+stream = ExtResource("2_4eokd")
+autoplay = true
+bus = &"Background"
