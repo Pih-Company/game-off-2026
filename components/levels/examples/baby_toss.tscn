@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://bcewe6m14evvv" path="res://common/rooms/room_camera.gd" id="8_dhrx4"]
 [ext_resource type="Texture2D" uid="uid://bl1gghyfjx85k" path="res://resources/icons/space.png" id="9_qhxeq"]
 [ext_resource type="Texture2D" uid="uid://dhdkctyamag8s" path="res://resources/icons/tab.png" id="10_qhxeq"]
+[ext_resource type="Script" uid="uid://dyc5tdhivmkv6" path="res://components/map_elements/win_zone.gd" id="16_dxnnn"]
+[ext_resource type="AudioStream" uid="uid://d3cpsk3dbk55w" path="res://resources/audio/effects/yay.mp3" id="18_ucpgn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5fxq8"]
 shader = ExtResource("4_lfkgq")
@@ -32,6 +34,9 @@ size = Vector2(1920, 2160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_38v2i"]
 size = Vector2(8000, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxnnn"]
+size = Vector2(278, 291)
 
 [node name="BabyToss" unique_id=596533184 instance=ExtResource("1_uci4f")]
 
@@ -155,6 +160,23 @@ offset_bottom = 226.66995
 theme_override_font_sizes/font_size = 24
 text = "Shift players"
 
+[node name="ChildGrabLabel" type="Label" parent="Scenery/Tutorial" index="12" unique_id=50546132]
+offset_left = -521.62463
+offset_top = -70.438354
+offset_right = 3747.3755
+offset_bottom = 366.56165
+theme_override_font_sizes/font_size = 24
+text = "Try grabbing the child!"
+
+[node name="KnotGrabLabel" type="Label" parent="Scenery/Tutorial" index="13" unique_id=210065411]
+offset_left = 237.33287
+offset_top = -37.440212
+offset_right = 4506.333
+offset_bottom = 399.55978
+theme_override_font_sizes/font_size = 16
+text = "The vine is all tied
+up, try releasing it!"
+
 [node name="Holds" type="TileMapLayer" parent="." index="2" unique_id=1195665715]
 z_index = 2
 scale = Vector2(0.4, 0.4)
@@ -236,10 +258,43 @@ script = ExtResource("5_cdzf3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" index="0" unique_id=1365683613]
 shape = SubResource("RectangleShape2D_38v2i")
 
-[node name="Mother" parent="." index="10" unique_id=755673926 instance=ExtResource("2_aub48")]
+[node name="WinZone" type="Area2D" parent="." index="10" unique_id=549250033 node_paths=PackedStringArray("win_screen", "audio_player")]
+position = Vector2(-5, -1)
+script = ExtResource("16_dxnnn")
+win_screen = NodePath("../WinScreen")
+win_audios = Array[AudioStream]([ExtResource("18_ucpgn")])
+audio_player = NodePath("ApplausePlayer")
+metadata/_custom_type_script = "uid://dyc5tdhivmkv6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone" index="0" unique_id=53752544]
+position = Vector2(3146, -846.5)
+shape = SubResource("RectangleShape2D_dxnnn")
+
+[node name="ApplausePlayer" type="AudioStreamPlayer" parent="WinZone" index="1" unique_id=1980103507]
+bus = &"Celebrations"
+
+[node name="Mother" parent="." index="11" unique_id=755673926 instance=ExtResource("2_aub48")]
 unique_name_in_owner = true
 position = Vector2(-631, -48)
 
-[node name="Child" parent="." index="11" unique_id=1955354791 instance=ExtResource("3_j5c5b")]
+[node name="Child" parent="." index="12" unique_id=1955354791 instance=ExtResource("3_j5c5b")]
 unique_name_in_owner = true
 position = Vector2(-450, 100)
+
+[node name="WinScreen" type="CanvasLayer" parent="." index="13" unique_id=1383089517]
+visible = false
+
+[node name="Label" type="Label" parent="WinScreen" index="0" unique_id=1655690048]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -44.0
+offset_right = 104.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Yippie!"
