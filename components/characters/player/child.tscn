@@ -246,7 +246,7 @@ mass = 0.5
 continuous_cd = 2
 script = ExtResource("2_7x2cf")
 max_energy = 1000.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LHand" unique_id=992261112]
@@ -322,7 +322,7 @@ mass = 0.5
 continuous_cd = 2
 script = ExtResource("3_ljblp")
 max_energy = 500.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/LFoot" unique_id=253672079]
@@ -396,7 +396,7 @@ mass = 0.5
 continuous_cd = 2
 script = ExtResource("2_7x2cf")
 max_energy = 1000.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dcq7hn5mhp5mp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RHand" unique_id=991984765]
@@ -472,7 +472,7 @@ mass = 0.5
 continuous_cd = 2
 script = ExtResource("3_ljblp")
 max_energy = 500.0
-energy_recovery = 100.0
+energy_recovery = 200.0
 metadata/_custom_type_script = "uid://dk6tso0e0owiy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Limbs/RFoot" unique_id=368932116]
