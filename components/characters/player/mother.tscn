@@ -575,4 +575,5 @@ offset_bottom = -69.0
 
 [node name="DebugPlayerInfo" parent="." unique_id=1368442391 node_paths=PackedStringArray("player") instance=ExtResource("5_k8mmp")]
 unique_name_in_owner = true
+visible = false
 player = NodePath("..")
