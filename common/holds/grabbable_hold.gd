@@ -10,7 +10,7 @@ extends Area2D
 @export var physics_body: PhysicsBody2D
 
 
-func on_body_entered(body: RigidBody2D) -> void:
+func on_body_entered(body: Node2D) -> void:
     if body is HoldActionComponent:
         if body.player_id in players_ban:
             return
@@ -19,7 +19,7 @@ func on_body_entered(body: RigidBody2D) -> void:
         body.hold_physics_body = physics_body
 
 
-func on_body_exited(body: RigidBody2D) -> void:
+func on_body_exited(body: Node2D) -> void:
     if not body is HoldActionComponent:
         return
     if body.player_id in players_ban:
