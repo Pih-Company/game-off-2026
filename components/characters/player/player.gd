@@ -1,6 +1,9 @@
 class_name Player
 extends Node2D
 
+# Control
+@export var player_id: String
+
 # Movement
 @export var l_hand_strength := 4.0
 @export var l_foot_strength := 4.0
@@ -118,6 +121,10 @@ func _on_released() -> void:
 
 
 func _ready() -> void:
+    for child in limbs.get_children():
+        if child is HoldActionComponent:
+            child.player_id = player_id
+
     for detector in [l_foot_ground_detector, r_foot_ground_detector]:
         detector.body_entered.connect(_on_ground_detector_enter)
         detector.body_exited.connect(_on_ground_detector_exit)
@@ -196,8 +203,8 @@ func _physics_process(delta: float) -> void:
     var _strength_divider = 4.0
     if _is_grounded:
         _strength_divider = 1.0
-    elif _is_grabbing:
-        _strength_divider = 2.0
+    # elif _is_grabbing:
+    #     _strength_divider = 2.0
 
     for i in range(len(arr_limbs)):
         var limb = arr_limbs[i]

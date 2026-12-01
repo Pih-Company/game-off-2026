@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b2cfgc65pmx3k"]
+
+[ext_resource type="Shader" uid="uid://clnps7b2tlsxn" path="res://components/characters/player/fur_sphere.gdshader" id="1_n1des"]
+[ext_resource type="Texture2D" uid="uid://g1tqhpciiow4" path="res://components/characters/player/child/fur_texture_2.png" id="2_n1des"]
+
+[resource]
+shader = ExtResource("1_n1des")
+shader_parameter/bg_texture = ExtResource("2_n1des")
+shader_parameter/bg_size = Vector2(52, 52)
+shader_parameter/sphere_radius = 3.2
+shader_parameter/border_color = Color(0, 0, 0, 0.5)
+shader_parameter/border_px = 10.0

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cccofwcq3rawa"]
+
+[ext_resource type="Shader" uid="uid://cgwyhvscvty5k" path="res://components/characters/player/fur_quad.gdshader" id="1_5uf2m"]
+[ext_resource type="Texture2D" uid="uid://dasxx6thie52m" path="res://components/characters/player/mother/fur_texture.png" id="2_5uf2m"]
+
+[resource]
+shader = ExtResource("1_5uf2m")
+shader_parameter/bg_texture = ExtResource("2_5uf2m")
+shader_parameter/bg_size = Vector2(128, 128)
+shader_parameter/quad_size = Vector2(50, 70)
+shader_parameter/border_color = Color(0, 0, 0, 0.5)
+shader_parameter/border_px = 5.0
