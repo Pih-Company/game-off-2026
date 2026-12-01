@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://gepvnvgpjtbg" path="res://resources/icons/shift.png" id="8_8r046"]
 [ext_resource type="Script" uid="uid://bcewe6m14evvv" path="res://common/rooms/room_camera.gd" id="8_dhrx4"]
 [ext_resource type="Texture2D" uid="uid://bl1gghyfjx85k" path="res://resources/icons/space.png" id="9_qhxeq"]
+[ext_resource type="Texture2D" uid="uid://dhdkctyamag8s" path="res://resources/icons/tab.png" id="10_qhxeq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5fxq8"]
 shader = ExtResource("4_lfkgq")
@@ -139,6 +140,20 @@ offset_right = 3665.0
 offset_bottom = 188.0
 theme_override_font_sizes/font_size = 24
 text = "Grab"
+
+[node name="KeyTab" type="Sprite2D" parent="Scenery/Tutorial" index="10" unique_id=2036374599]
+material = SubResource("ShaderMaterial_5fxq8")
+position = Vector2(-658, -193.33005)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("10_qhxeq")
+
+[node name="TabLabel" type="Label" parent="Scenery/Tutorial" index="11" unique_id=288520883]
+offset_left = -604.0
+offset_top = -210.33005
+offset_right = 3665.0
+offset_bottom = 226.66995
+theme_override_font_sizes/font_size = 24
+text = "Shift players"
 
 [node name="Holds" type="TileMapLayer" parent="." index="2" unique_id=1195665715]
 z_index = 2
