@@ -128,7 +128,8 @@ func _process(_delta: float) -> void:
 
 
 func _check_camera() -> void:
-    camera.enabled = not disable_inputs
+    var has_room_camera := get_tree().get_first_node_in_group("room_camera") != null
+    camera.enabled = not disable_inputs and not has_room_camera
 
 
 func _physics_process(delta: float) -> void:

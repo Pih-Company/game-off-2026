@@ -31,3 +31,8 @@ text = "Debug"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Visual test"
+
+[node name="BabyTossButton" type="Button" parent="MarginContainer/GridContainer" unique_id=386716917]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Baby toss"

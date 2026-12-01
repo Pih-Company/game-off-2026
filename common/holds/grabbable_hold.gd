@@ -8,7 +8,7 @@ extends Area2D
 @export var physics_body: PhysicsBody2D
 
 
-func on_body_entered(body: RigidBody2D) -> void:
+func on_body_entered(body: Node2D) -> void:
     if body is HoldActionComponent:
         body.touching_hold_nodes += 1
         body.node_hold_energy_cost = energy_cost
@@ -16,7 +16,7 @@ func on_body_entered(body: RigidBody2D) -> void:
         body.hold_physics_body = physics_body
 
 
-func on_body_exited(body: RigidBody2D) -> void:
+func on_body_exited(body: Node2D) -> void:
     if not body is HoldActionComponent:
         return
     body.touching_hold_nodes = max(body.touching_hold_nodes - 1, 0)
