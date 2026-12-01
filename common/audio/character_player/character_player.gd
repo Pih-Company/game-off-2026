@@ -54,4 +54,3 @@ func play_grab() -> void:
 func play_acc() -> void:
     stream = get_audio_from_arr(acc_audios)
     play()
-
